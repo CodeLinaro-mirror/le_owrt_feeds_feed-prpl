@@ -50,6 +50,7 @@ generate:
       libnetmodel
       libsahtrace
       libtrace
+      libwebsockets4
       luci-mod-simple
       luci-theme-prpl
       moca-manager
