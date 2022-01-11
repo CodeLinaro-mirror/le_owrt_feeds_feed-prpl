@@ -49,6 +49,7 @@ generate:
       libgmap-client
       libnetmodel
       libsahtrace
+      libtr69-engine
       libtrace
       libwebsockets4
       luci-mod-simple
