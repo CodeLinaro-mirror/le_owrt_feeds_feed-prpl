@@ -1,0 +1,434 @@
+From 382eb85a4a8f3a04d8c85e6e1d7bdc889897e74c Mon Sep 17 00:00:00 2001
+From: Robin NELISSEN <robin.nelissen@softathome.com>
+Date: Mon, 31 Jan 2022 09:56:30 +0100
+Subject: [PATCH 1/2] Issue: #71 Cannot load unknown instance parameter with
+ "populate-behavior.unknown-parameter=add" [fix]
+
+GitOrigin-RevId: 69e40f57bb98c465b99a576a922fa7935381418e
+---
+ LICENSE                                       |  2 +-
+ include/amxo/amxo.h                           |  2 +-
+ include_priv/amxo_parser_priv.h               |  2 +-
+ src/amxo_import_resolver.c                    | 60 +++++++++----------
+ src/amxo_parser_dm_param_utils.c              | 12 +++-
+ src/amxo_parser_utils.c                       |  4 +-
+ src/amxo_version.c                            |  2 +-
+ test/amxo_populate_behavior/test_main.c       |  1 +
+ .../test_populate_behavior.c                  | 43 +++++++++++++
+ .../test_populate_behavior.h                  |  1 +
+ test/amxo_valid_odl_full/test_valid_odl.c     | 12 ++--
+ 11 files changed, 96 insertions(+), 45 deletions(-)
+
+diff --git a/LICENSE b/LICENSE
+index 54a2ad7042be..aef7c6b915b2 100644
+--- a/LICENSE
++++ b/LICENSE
+@@ -1,6 +1,6 @@
+ SPDX-License-Identifier: BSD-2-Clause-Patent
+ 
+-SPDX-FileCopyrightText: Copyright (c) 2021 SoftAtHome
++SPDX-FileCopyrightText: Copyright (c) 2022 SoftAtHome
+ 
+ Redistribution and use in source and binary forms, with or without modification,
+ are permitted provided that the following conditions are met:
+diff --git a/include/amxo/amxo.h b/include/amxo/amxo.h
+index cfda3ca41a9e..005a39727231 100644
+--- a/include/amxo/amxo.h
++++ b/include/amxo/amxo.h
+@@ -106,7 +106,7 @@ extern "C"
+    @return
+    a zero terminated string
+  */
+-const char* amxo_lib_version(void);
++const char* amxo_libversion(void);
+ 
+ /**
+    @ingroup amxo_parser
+diff --git a/include_priv/amxo_parser_priv.h b/include_priv/amxo_parser_priv.h
+index 5d4aeb0d8503..c942ef220e31 100644
+--- a/include_priv/amxo_parser_priv.h
++++ b/include_priv/amxo_parser_priv.h
+@@ -275,7 +275,7 @@ void PRIVATE amxo_parser_clean_resolvers(amxo_parser_t* parser);
+ void PRIVATE amxo_parser_init_resolvers(amxo_parser_t* parser);
+ 
+ int PRIVATE amxo_parser_call_entry_point(amxo_parser_t* pctx,
+-                                         const char* lib_name,
++                                         const char* libname,
+                                          const char* fn_name);
+ 
+ bool PRIVATE amxo_parser_set_data_option(amxo_parser_t* pctx,
+diff --git a/src/amxo_import_resolver.c b/src/amxo_import_resolver.c
+index b476d9d17565..1cd8eec34e1d 100644
+--- a/src/amxo_import_resolver.c
++++ b/src/amxo_import_resolver.c
+@@ -89,7 +89,7 @@ typedef struct _amxo_import_lib {
+     amxc_htable_it_t hit;
+     uint32_t references;
+     void* handle;
+-} amxo_import_lib_t;
++} amxo_import_libt;
+ 
+ typedef union _fn_caster {
+     void* fn;
+@@ -99,10 +99,10 @@ typedef union _fn_caster {
+ static amxc_htable_t import_libs;
+ static bool dbg = false;
+ 
+-static void amxo_import_lib_free(UNUSED const char* key,
++static void amxo_import_libfree(UNUSED const char* key,
+                                  amxc_htable_it_t* it) {
+-    amxo_import_lib_t* import =
+-        amxc_htable_it_get_data(it, amxo_import_lib_t, hit);
++    amxo_import_libt* import =
++        amxc_htable_it_get_data(it, amxo_import_libt, hit);
+     char* no_dlclose = getenv("AMXO_NO_DLCLOSE");
+ 
+     if(no_dlclose == NULL) {
+@@ -162,8 +162,8 @@ static char* amxo_resolver_import_get_symbol(amxo_parser_t* parser,
+ static amxo_fn_ptr_t amxo_resolver_try(amxo_parser_t* parser,
+                                        const char* fn_name,
+                                        const char* symbol,
+-                                       const char* lib_name,
+-                                       amxo_import_lib_t* lib,
++                                       const char* libname,
++                                       amxo_import_libt* lib,
+                                        amxc_string_t* msg) {
+     char* dl_error = NULL;
+     fn_caster_t helper;
+@@ -180,7 +180,7 @@ static amxo_fn_ptr_t amxo_resolver_try(amxo_parser_t* parser,
+                     "[IMPORT-DBG] - symbol %s resolved (for %s) from %s\n",
+                     symbol,
+                     fn_name,
+-                    lib_name);
++                    libname);
+         }
+         lib->references++;
+     } else {
+@@ -189,7 +189,7 @@ static amxo_fn_ptr_t amxo_resolver_try(amxo_parser_t* parser,
+                                 "[IMPORT-DBG] - resolving symbol %s (for %s) from %s failed - [%s]\n",
+                                 symbol,
+                                 fn_name,
+-                                lib_name,
++                                libname,
+                                 dl_error);
+         }
+     }
+@@ -198,8 +198,8 @@ static amxo_fn_ptr_t amxo_resolver_try(amxo_parser_t* parser,
+ 
+ static amxo_fn_ptr_t amxo_resolver_pcb_compat(amxo_parser_t* parser,
+                                               const char* fn_name,
+-                                              const char* lib_name,
+-                                              amxo_import_lib_t* lib) {
++                                              const char* libname,
++                                              amxo_import_libt* lib) {
+     amxo_fn_ptr_t fn = NULL;
+     amxc_string_t symbol;
+     const char* obj_name = amxd_object_get_name(parser->object, AMXD_OBJECT_NAMED);
+@@ -212,7 +212,7 @@ static amxo_fn_ptr_t amxo_resolver_pcb_compat(amxo_parser_t* parser,
+     amxc_string_setf(&symbol, "__%s_%s", obj_name, fn_name);
+     fn = amxo_resolver_try(parser,
+                            fn_name, amxc_string_get(&symbol, 0),
+-                           lib_name,
++                           libname,
+                            lib,
+                            &msg);
+     when_not_null(fn, exit);
+@@ -222,7 +222,7 @@ static amxo_fn_ptr_t amxo_resolver_pcb_compat(amxo_parser_t* parser,
+     fn = amxo_resolver_try(parser,
+                            fn_name,
+                            amxc_string_get(&symbol, 0),
+-                           lib_name,
++                           libname,
+                            lib,
+                            &msg);
+     when_not_null(fn, exit);
+@@ -232,7 +232,7 @@ static amxo_fn_ptr_t amxo_resolver_pcb_compat(amxo_parser_t* parser,
+     fn = amxo_resolver_try(parser,
+                            fn_name,
+                            amxc_string_get(&symbol, 0),
+-                           lib_name,
++                           libname,
+                            lib,
+                            &msg);
+     when_not_null(fn, exit);
+@@ -242,7 +242,7 @@ static amxo_fn_ptr_t amxo_resolver_pcb_compat(amxo_parser_t* parser,
+     fn = amxo_resolver_try(parser,
+                            fn_name,
+                            amxc_string_get(&symbol, 0),
+-                           lib_name,
++                           libname,
+                            lib,
+                            &msg);
+ 
+@@ -296,7 +296,7 @@ static amxo_fn_ptr_t amxo_resolver_import_data(amxo_parser_t* parser,
+     char* symbol = NULL;
+     amxc_string_t res_name;
+     amxc_htable_it_t* it = NULL;
+-    amxo_import_lib_t* import = NULL;
++    amxo_import_libt* import = NULL;
+     amxc_string_t msg;
+     bool pcb = amxc_var_constcast(bool,
+                                   amxo_parser_get_config(parser, "import-pcb-compat"));
+@@ -310,7 +310,7 @@ static amxo_fn_ptr_t amxo_resolver_import_data(amxo_parser_t* parser,
+     }
+ 
+     it = amxc_htable_get(import_data, lib);
+-    import = amxc_htable_it_get_data(it, amxo_import_lib_t, hit);
++    import = amxc_htable_it_get_data(it, amxo_import_libt, hit);
+     if(import == NULL) {
+         amxo_parser_msg(parser, "No import library found with name \"%s\"", lib);
+         parser->status = amxd_status_file_not_found;
+@@ -362,18 +362,18 @@ static amxo_fn_ptr_t amxo_resolver_import(amxo_parser_t* parser,
+         fn = amxo_resolver_import_data(parser, import_data, fn_name, data);
+     } else {
+         amxc_htable_for_each(it, import_data) {
+-            const char* lib_name = amxc_htable_it_get_key(it);
+-            amxo_import_lib_t* import =
+-                amxc_htable_it_get_data(it, amxo_import_lib_t, hit);
++            const char* libname = amxc_htable_it_get_key(it);
++            amxo_import_libt* import =
++                amxc_htable_it_get_data(it, amxo_import_libt, hit);
+             if(pcb) {
+-                fn = amxo_resolver_pcb_compat(parser, fn_name, lib_name, import);
++                fn = amxo_resolver_pcb_compat(parser, fn_name, libname, import);
+             } else {
+                 char* symbol = amxo_resolver_import_get_symbol(parser, fn_name, true);
+-                fn = amxo_resolver_try(parser, fn_name, symbol, lib_name, import, &msg);
++                fn = amxo_resolver_try(parser, fn_name, symbol, libname, import, &msg);
+                 free(symbol);
+                 if(fn == NULL) {
+                     symbol = amxo_resolver_import_get_symbol(parser, fn_name, false);
+-                    fn = amxo_resolver_try(parser, fn_name, symbol, lib_name, import, &msg);
++                    fn = amxo_resolver_try(parser, fn_name, symbol, libname, import, &msg);
+                     free(symbol);
+                 }
+             }
+@@ -457,7 +457,7 @@ int amxo_resolver_import_open(amxo_parser_t* parser,
+                               int flags) {
+     int retval = -1;
+     void* handle = NULL;
+-    amxo_import_lib_t* import_lib = NULL;
++    amxo_import_libt* import_lib = NULL;
+     char* full_path = NULL;
+     bool silent = amxc_var_constcast(bool, GET_OPTION(parser, "silent"));
+     const amxc_llist_t* impdirs =
+@@ -501,7 +501,7 @@ int amxo_resolver_import_open(amxo_parser_t* parser,
+     handle = amxo_resolver_import_lib(parser, so_name, full_path, (flags & ~RTLD_NODELETE));
+     when_null(handle, exit);
+ 
+-    import_lib = (amxo_import_lib_t*) calloc(1, sizeof(amxo_import_lib_t));
++    import_lib = (amxo_import_libt*) calloc(1, sizeof(amxo_import_libt));
+     when_true_status(import_lib == NULL, exit, parser->status = amxd_status_out_of_mem);
+ 
+     import_lib->handle = handle;
+@@ -531,8 +531,8 @@ void amxo_resolver_import_clean(amxo_parser_t* parser,
+ 
+     it = amxc_htable_take_first(import_data);
+     while(it) {
+-        amxo_import_lib_t* import =
+-            amxc_htable_it_get_data(it, amxo_import_lib_t, hit);
++        amxo_import_libt* import =
++            amxc_htable_it_get_data(it, amxo_import_libt, hit);
+         const char* key = amxc_htable_it_get_key(it);
+         if(dbg && !silent) {
+             fprintf(stderr, "[IMPORT-DBG] - symbols used of %s = %d\n", key, import->references);
+@@ -540,16 +540,16 @@ void amxo_resolver_import_clean(amxo_parser_t* parser,
+         if(import->references != 0) {
+             amxc_htable_insert(&import_libs, key, it);
+         } else {
+-            amxc_htable_it_clean(it, amxo_import_lib_free);
++            amxc_htable_it_clean(it, amxo_import_libfree);
+         }
+         it = amxc_htable_take_first(import_data);
+     }
+-    amxc_htable_clean(import_data, amxo_import_lib_free);
++    amxc_htable_clean(import_data, amxo_import_libfree);
+     amxo_parser_remove_resolver_data(parser, "import");
+ }
+ 
+ void amxo_resolver_import_close_all(void) {
+-    amxc_htable_clean(&import_libs, amxo_import_lib_free);
++    amxc_htable_clean(&import_libs, amxo_import_libfree);
+     amxc_htable_init(&import_libs, 10);
+ }
+ 
+@@ -567,6 +567,6 @@ CONSTRUCTOR_LVL(110) static void amxo_import_init(void) {
+ }
+ 
+ DESTRUCTOR_LVL(110) static void amxo_import_cleanup(void) {
+-    amxc_htable_clean(&import_libs, amxo_import_lib_free);
++    amxc_htable_clean(&import_libs, amxo_import_libfree);
+     amxo_unregister_resolver("import");
+ }
+diff --git a/src/amxo_parser_dm_param_utils.c b/src/amxo_parser_dm_param_utils.c
+index 17b1f09dd9b4..4cd33a886fa5 100644
+--- a/src/amxo_parser_dm_param_utils.c
++++ b/src/amxo_parser_dm_param_utils.c
+@@ -263,9 +263,15 @@ static amxd_param_t* amxo_parser_check_param(amxo_parser_t* pctx,
+     amxd_param_t* param = NULL;
+     if(amxo_parser_check_config(pctx, "populate-behavior.unknown-parameter", "add")) {
+         uint32_t type = amxc_var_is_null(value) ? AMXC_VAR_ID_CSTRING : amxc_var_type_of(value);
+-        param = amxo_parser_new_param(pctx, name,
+-                                      SET_BIT(amxd_pattr_persistent),
+-                                      type);
++        int64_t pattrs = SET_BIT(amxd_pattr_persistent);
++        if(amxd_object_get_type(pctx->object) == amxd_object_instance) {
++            pattrs |= SET_BIT(amxd_pattr_instance);
++        }
++        if(amxd_object_get_type(pctx->object) == amxd_object_template) {
++            pattrs |= SET_BIT(amxd_pattr_instance);
++            pattrs |= SET_BIT(amxd_pattr_template);
++        }
++        param = amxo_parser_new_param(pctx, name, pattrs, type);
+     } else if(amxo_parser_check_config(pctx,
+                                        "populate-behavior.unknown-parameter",
+                                        "warning")) {
+diff --git a/src/amxo_parser_utils.c b/src/amxo_parser_utils.c
+index 47f352d8054d..aed33a3fcb00 100644
+--- a/src/amxo_parser_utils.c
++++ b/src/amxo_parser_utils.c
+@@ -201,12 +201,12 @@ exit:
+ }
+ 
+ int amxo_parser_call_entry_point(amxo_parser_t* pctx,
+-                                 const char* lib_name,
++                                 const char* libname,
+                                  const char* fn_name) {
+     int retval = -1;
+     amxc_string_t data;
+     amxc_string_init(&data, 0);
+-    amxc_string_setf(&data, "%s", lib_name);
++    amxc_string_setf(&data, "%s", libname);
+ 
+     when_true_status(amxo_parser_no_resolve(pctx), exit, retval = 0);
+ 
+diff --git a/src/amxo_version.c b/src/amxo_version.c
+index 897ca9cf7dbb..4dea588918cf 100644
+--- a/src/amxo_version.c
++++ b/src/amxo_version.c
+@@ -66,6 +66,6 @@
+ 
+ #include "amxo_version.h"
+ 
+-const char* amxo_lib_version(void) {
++const char* amxo_libversion(void) {
+     return AMXO_VERSION;
+ }
+diff --git a/test/amxo_populate_behavior/test_main.c b/test/amxo_populate_behavior/test_main.c
+index 3539b9581d54..a58664e2aa58 100644
+--- a/test/amxo_populate_behavior/test_main.c
++++ b/test/amxo_populate_behavior/test_main.c
+@@ -69,6 +69,7 @@ int main(void) {
+     const struct CMUnitTest tests[] = {
+         cmocka_unit_test(test_none_existing_param_default_behavior),
+         cmocka_unit_test(test_none_existing_param_can_add),
++        cmocka_unit_test(test_none_existing_instance_param_can_add),
+         cmocka_unit_test(test_none_existing_param_warning),
+         cmocka_unit_test(test_duplicate_instance_default_behavior),
+         cmocka_unit_test(test_duplicate_instance_can_update),
+diff --git a/test/amxo_populate_behavior/test_populate_behavior.c b/test/amxo_populate_behavior/test_populate_behavior.c
+index da176102fff4..1831723e4488 100644
+--- a/test/amxo_populate_behavior/test_populate_behavior.c
++++ b/test/amxo_populate_behavior/test_populate_behavior.c
+@@ -124,6 +124,49 @@ void test_none_existing_param_can_add(UNUSED void** state) {
+     assert_ptr_not_equal(param, NULL);
+     assert_int_equal(amxd_param_get_type(param), AMXC_VAR_ID_INT64);
+ 
++    assert_int_equal(amxd_object_get_value(int64_t, object, "OtherParam", NULL), 10);
++
++    amxd_dm_clean(&dm);
++    amxo_parser_clean(&parser);
++}
++
++void test_none_existing_instance_param_can_add(UNUSED void** state) {
++    amxd_object_t* object = NULL;
++    amxd_param_t* param1 = NULL;
++    amxd_param_t* param2 = NULL;
++    int64_t val1 = 0;
++    int64_t val2 = 0;
++    amxd_status_t s1;
++    amxd_status_t s2;
++    amxd_dm_t dm;
++    amxo_parser_t parser;
++    const char* main_odl =
++        "%config { populate-behavior = { unknown-parameter = \"add\" }; }\n"
++        "%define { object MyObject[] { int64 DefParam; } }\n"
++        "%populate { object MyObject { instance add(6,'key1') { parameter DefParam = 66; parameter OtherParam = 10; } } }\n";
++
++    amxd_dm_init(&dm);
++    amxo_parser_init(&parser);
++
++    assert_int_equal(amxo_parser_parse_string(&parser, main_odl, amxd_dm_get_root(&dm)), 0);
++    assert_int_equal(amxo_parser_get_status(&parser), amxd_status_ok);
++
++    object = amxd_dm_findf(&dm, "MyObject.key1");
++    param1 = amxd_object_get_param_def(object, "DefParam");
++    param2 = amxd_object_get_param_def(object, "OtherParam");
++    assert_ptr_not_equal(param1, NULL);
++    assert_ptr_not_equal(param2, NULL);
++    assert_int_equal(amxd_param_get_type(param1), AMXC_VAR_ID_INT64);
++    assert_int_equal(amxd_param_get_type(param2), AMXC_VAR_ID_INT64);
++
++    val1 = amxd_object_get_value(int64_t, object, "DefParam", &s1);
++    assert_int_equal(s1, amxd_status_ok);
++    assert_int_equal(val1, 66);
++
++    val2 = amxd_object_get_value(int64_t, object, "OtherParam", &s2);
++    assert_int_equal(s2, amxd_status_ok);
++    assert_int_equal(val2, 10);
++
+     amxd_dm_clean(&dm);
+     amxo_parser_clean(&parser);
+ }
+diff --git a/test/amxo_populate_behavior/test_populate_behavior.h b/test/amxo_populate_behavior/test_populate_behavior.h
+index a61758011058..ba2e97ec8db4 100644
+--- a/test/amxo_populate_behavior/test_populate_behavior.h
++++ b/test/amxo_populate_behavior/test_populate_behavior.h
+@@ -63,6 +63,7 @@
+ 
+ void test_none_existing_param_default_behavior(void** state);
+ void test_none_existing_param_can_add(void** state);
++void test_none_existing_instance_param_can_add(void** state);
+ void test_none_existing_param_warning(void** state);
+ void test_duplicate_instance_default_behavior(void** state);
+ void test_duplicate_instance_can_update(void** state);
+diff --git a/test/amxo_valid_odl_full/test_valid_odl.c b/test/amxo_valid_odl_full/test_valid_odl.c
+index fe33fe43ec1a..3c8bf4071617 100644
+--- a/test/amxo_valid_odl_full/test_valid_odl.c
++++ b/test/amxo_valid_odl_full/test_valid_odl.c
+@@ -260,14 +260,14 @@ static void check_mib_extions_work(amxd_dm_t* dm) {
+ 
+ void test_can_parse_odl_file(UNUSED void** state) {
+     amxd_dm_t dm;
+-    amxc_var_t* lib_dirs = NULL;
++    amxc_var_t* libdirs = NULL;
+     amxo_parser_t parser;
+ 
+     amxd_dm_init(&dm);
+     amxo_parser_init(&parser);
+ 
+-    lib_dirs = amxo_parser_get_config(&parser, "import-dirs");
+-    amxc_var_add(cstring_t, lib_dirs, "../test_plugin/");
++    libdirs = amxo_parser_get_config(&parser, "import-dirs");
++    amxc_var_add(cstring_t, libdirs, "../test_plugin/");
+     amxc_var_dump(&parser.config, STDOUT_FILENO);
+ 
+     assert_int_equal(amxo_parser_parse_file(&parser, "test_valid.odl", amxd_dm_get_root(&dm)), 0);
+@@ -302,14 +302,14 @@ void test_can_parse_empty_file(UNUSED void** state) {
+ void test_can_parse_fd(UNUSED void** state) {
+     amxd_dm_t dm;
+     amxo_parser_t parser;
+-    amxc_var_t* lib_dirs = NULL;
++    amxc_var_t* libdirs = NULL;
+     int fd = open("test_valid.odl", O_RDONLY);
+ 
+     amxd_dm_init(&dm);
+     amxo_parser_init(&parser);
+ 
+-    lib_dirs = amxo_parser_get_config(&parser, "import-dirs");
+-    amxc_var_add(cstring_t, lib_dirs, "../test_plugin/");
++    libdirs = amxo_parser_get_config(&parser, "import-dirs");
++    amxc_var_add(cstring_t, libdirs, "../test_plugin/");
+     amxc_var_dump(&parser.config, STDOUT_FILENO);
+ 
+     assert_int_equal(amxo_parser_parse_fd(&parser, fd, amxd_dm_get_root(&dm)), 0);

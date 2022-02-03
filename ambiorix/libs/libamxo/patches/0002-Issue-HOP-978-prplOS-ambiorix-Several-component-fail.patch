@@ -1,0 +1,340 @@
+From a33c24ec0f0d10437645cc45bfc6e7608dbb6803 Mon Sep 17 00:00:00 2001
+From: Peter DEHERDT <peter.deherdt@softathome.com>
+Date: Thu, 3 Feb 2022 13:48:26 +0100
+Subject: [PATCH 2/2] Issue: HOP-978 [prplOS][ambiorix] Several component
+ failing to start on NEC mips xrx500 target [break]
+
+GitOrigin-RevId: c1bd36e50807b57b361b606340b83d44d5d0e35a
+---
+ src/amxo_parser.l                          |  12 --
+ src/amxo_parser.y                          |  55 +-------
+ test/amxo_event_subscription/test_events.c | 138 ---------------------
+ test/amxo_event_subscription/test_events.h |   3 -
+ test/amxo_event_subscription/test_main.c   |   3 -
+ test/amxo_valid_odl_full/test_valid.odl    |   2 +-
+ 6 files changed, 3 insertions(+), 210 deletions(-)
+
+diff --git a/src/amxo_parser.l b/src/amxo_parser.l
+index 0a5a8be28976..aa1786783283 100644
+--- a/src/amxo_parser.l
++++ b/src/amxo_parser.l
+@@ -464,18 +464,6 @@ enum                      { yylval->integer = token_keyword;
+ custom                    { yylval->integer = token_keyword;
+                             return CUSTOM;
+                           }
+-read                      { yylval->integer = action_read;
+-                            return ACTION;
+-                          }
+-prewrite                  { yylval->integer = action_write;
+-                            return DEP_ACTION;
+-                          }
+-delete                    { yylval->integer = action_del_inst;
+-                            return DEP_ACTION;
+-                          }
+-write                     { yylval->integer = action_write;
+-                            return ACTION;
+-                          }
+ regexp                    { yylval->integer = token_keyword;
+                             return REGEXP;
+                           }
+diff --git a/src/amxo_parser.y b/src/amxo_parser.y
+index 160b66e017e9..340c00f53217 100644
+--- a/src/amxo_parser.y
++++ b/src/amxo_parser.y
+@@ -123,9 +123,7 @@
+ %token <integer> OF
+ %token <integer> GLOBAL
+ %token <integer> CALL
+-%token <action>  ACTION
+ %token <integer> ACTION_KW
+-%token <action>  DEP_ACTION
+ %token <cptr>    STRING
+ %token <cptr>    MULTILINECOMMENT
+ %token <cptr>    TEXT
+@@ -151,8 +149,8 @@
+ %type <integer> parameter_def counted event_def
+ %type <integer> function_def arguments argument_def add_mib
+ %type <integer> object_pop_header object_pop_body object_pop_content param_pop_head parameter
+-%type <action> action_header deprecated_action
+-%type <integer> action dep_action
++%type <action> action_header
++%type <integer> action
+ %type <bitmap>  attributes unset_attributes
+ %type <value>   value
+ %type <cptr>    name path filter instance_id
+@@ -500,7 +498,6 @@ object_content
+   | function_def
+   | counted
+   | action
+-  | dep_action
+   | add_mib
+   | event_def
+   ;
+@@ -564,7 +561,6 @@ param_body
+ 
+ param_content
+   : action
+-  | dep_action
+   | CONSTRAINT param_constraint ';'
+   | DEFAULT value ';' {
+       int retval = amxo_parser_set_param(parser_ctx, NULL, &$2);
+@@ -599,9 +595,6 @@ action_header
+       $$ = amxo_parser_get_action_id(parser_ctx, $3.txt);
+       YY_CHECK($$ < 0 , $3.txt);
+     }
+-  | ON ACTION_KW ACTION {
+-      $$ = $3;
+-    }
+   | ON ACTION_KW TYPE {
+       YY_CHECK($3 != AMXC_VAR_ID_LIST , "Invalid action");
+       $$ = action_list;
+@@ -687,50 +680,6 @@ param_constraint
+     }
+   ;
+ 
+-dep_action
+-  : deprecated_action WITH name ';' { // deprecated - must be removed at 01/01/2022
+-      $3.txt[$3.length] = 0; 
+-      int retval = amxo_parser_resolve_internal(parser_ctx, $3.txt, amxo_function_action, "auto");
+-      YY_CHECK(retval < 0, $3.txt);
+-      YY_WARNING(retval > 0, $3.txt);
+-      if ($1 == action_write) {
+-        YY_WARNING(!amxo_parser_subscribe_item(parser_ctx), $3.txt);
+-      } else {
+-        retval = amxo_parser_set_action(parser_ctx, $1);
+-        YY_CHECK(retval < 0, $3.txt);
+-        YY_WARNING(retval > 0, $3.txt);
+-      }
+-    }
+-  | deprecated_action WITH name IMPORT name ';' { // deprecated - must be removed at 01/01/2022
+-      $3.txt[$3.length] = 0;
+-      $5.txt[$5.length] = 0;
+-      char *resolver = amxo_parser_build_import_resolver_data($3.txt, $5.txt);
+-      int retval = amxo_parser_resolve_internal(parser_ctx, $3.txt, amxo_function_action, resolver);
+-      YY_CHECK_ACTION(retval < 0, $3.txt, free(resolver));
+-      YY_WARNING(retval > 0, $3.txt);
+-      if ($1 == action_write) {
+-        YY_WARNING(!amxo_parser_subscribe_item(parser_ctx), $3.txt);
+-      } else {
+-        retval = amxo_parser_set_action(parser_ctx, $1);
+-        YY_CHECK_ACTION(retval < 0, $3.txt, free(resolver));
+-        YY_WARNING(retval > 0, $3.txt);
+-      }
+-      free(resolver);
+-    }
+-  ;
+-
+-deprecated_action
+-  : DEP_ACTION { // deprecated - must be removed at 01/01/2022
+-      $$ = $1;
+-    }
+-  | ACTION { // deprecated - must be removed at 01/01/2022
+-      $$ = $1;
+-    }
+-  | OF { // deprecated - must be removed at 01/01/2022
+-      $$ = action_add_inst;
+-    }
+-  ;
+-
+ function_def
+   : function_header func_args ';' {
+       const char *func_name = amxd_function_get_name(parser_ctx->func);
+diff --git a/test/amxo_event_subscription/test_events.c b/test/amxo_event_subscription/test_events.c
+index bbe7f0e6d9e7..d6179a6f2ca3 100644
+--- a/test/amxo_event_subscription/test_events.c
++++ b/test/amxo_event_subscription/test_events.c
+@@ -246,119 +246,6 @@ void test_event_subscription_filter(UNUSED void** state) {
+     amxd_dm_clean(&dm);
+ }
+ 
+-void test_deprecated_event_subscription_write_with_object(UNUSED void** state) {
+-    amxd_dm_t dm;
+-    amxo_parser_t parser;
+-    amxd_trans_t transaction;
+-
+-    const char* odl =
+-        "%define {"
+-        "    object Test {"
+-        "        write with print_event;"
+-        "        string text = \"Hallo\";"
+-        "    }"
+-        "}";
+-
+-    amxd_dm_init(&dm);
+-    amxo_parser_init(&parser);
+-
+-    amxo_resolver_ftab_add(&parser, "print_event", AMXO_FUNC(_print_event));
+-    assert_int_equal(amxo_parser_parse_string(&parser, odl, amxd_dm_get_root(&dm)), 0);
+-    assert_int_equal(amxo_parser_get_status(&parser), amxd_status_ok);
+-
+-    event_counter = 0;
+-    while(amxp_signal_read() == 0) {
+-    }
+-    assert_int_equal(event_counter, 1);
+-
+-    amxd_trans_init(&transaction);
+-    amxd_trans_select_pathf(&transaction, "Test");
+-    amxd_trans_set_value(cstring_t, &transaction, "text", "Test Text");
+-    assert_int_equal(amxd_trans_apply(&transaction, &dm), 0);
+-
+-    amxd_trans_clean(&transaction);
+-    amxd_trans_select_pathf(&transaction, "Test");
+-    amxd_trans_set_value(cstring_t, &transaction, "text", "Test Text2");
+-    assert_int_equal(amxd_trans_apply(&transaction, &dm), 0);
+-
+-    amxd_trans_clean(&transaction);
+-    amxd_trans_select_pathf(&transaction, "Test");
+-    amxd_trans_set_value(cstring_t, &transaction, "text", "Hallo");
+-    assert_int_equal(amxd_trans_apply(&transaction, &dm), 0);
+-
+-    amxd_trans_clean(&transaction);
+-    amxd_trans_select_pathf(&transaction, "Test");
+-    amxd_trans_set_value(cstring_t, &transaction, "text", "YAT");
+-    assert_int_equal(amxd_trans_apply(&transaction, &dm), 0);
+-    amxd_trans_clean(&transaction);
+-
+-    event_counter = 0;
+-    while(amxp_signal_read() == 0) {
+-    }
+-    assert_int_equal(event_counter, 4);
+-
+-    amxo_parser_clean(&parser);
+-    amxd_dm_clean(&dm);
+-}
+-
+-void test_deprecated_event_subscription_write_with_param(UNUSED void** state) {
+-    amxd_dm_t dm;
+-    amxo_parser_t parser;
+-    amxd_trans_t transaction;
+-
+-    const char* odl =
+-        "%define {"
+-        "    object Test {"
+-        "        string text {"
+-        "            write with print_event;"
+-        "            default \"Hallo\";"
+-        "        }"
+-        "        uint32 Other = 123;"
+-        "    }"
+-        "}";
+-
+-    amxd_dm_init(&dm);
+-    amxo_parser_init(&parser);
+-
+-    amxo_resolver_ftab_add(&parser, "print_event", AMXO_FUNC(_print_event));
+-    assert_int_equal(amxo_parser_parse_string(&parser, odl, amxd_dm_get_root(&dm)), 0);
+-    assert_int_equal(amxo_parser_get_status(&parser), amxd_status_ok);
+-
+-    event_counter = 0;
+-    while(amxp_signal_read() == 0) {
+-    }
+-    assert_int_equal(event_counter, 0);
+-
+-    amxd_trans_init(&transaction);
+-    amxd_trans_select_pathf(&transaction, "Test");
+-    amxd_trans_set_value(cstring_t, &transaction, "text", "Test Text");
+-    assert_int_equal(amxd_trans_apply(&transaction, &dm), 0);
+-
+-    amxd_trans_clean(&transaction);
+-    amxd_trans_select_pathf(&transaction, "Test");
+-    amxd_trans_set_value(cstring_t, &transaction, "text", "Test Text2");
+-    assert_int_equal(amxd_trans_apply(&transaction, &dm), 0);
+-
+-    amxd_trans_clean(&transaction);
+-    amxd_trans_select_pathf(&transaction, "Test");
+-    amxd_trans_set_value(cstring_t, &transaction, "text", "Hallo");
+-    assert_int_equal(amxd_trans_apply(&transaction, &dm), 0);
+-
+-    amxd_trans_clean(&transaction);
+-    amxd_trans_select_pathf(&transaction, "Test");
+-    amxd_trans_set_value(cstring_t, &transaction, "Other", "0xFF");
+-    assert_int_equal(amxd_trans_apply(&transaction, &dm), 0);
+-    amxd_trans_clean(&transaction);
+-
+-    event_counter = 0;
+-    while(amxp_signal_read() == 0) {
+-    }
+-    assert_int_equal(event_counter, 3);
+-
+-    amxo_parser_clean(&parser);
+-    amxd_dm_clean(&dm);
+-}
+-
+ void test_subscription_warns_if_function_not_resolved(UNUSED void** state) {
+     amxd_dm_t dm;
+     amxo_parser_t parser;
+@@ -380,31 +267,6 @@ void test_subscription_warns_if_function_not_resolved(UNUSED void** state) {
+     amxd_dm_clean(&dm);
+ }
+ 
+-void test_deprecated_subscription_warns_if_function_not_resolved(UNUSED void** state) {
+-    amxd_dm_t dm;
+-    amxo_parser_t parser;
+-
+-    const char* odl =
+-        "%define {"
+-        "    object Test {"
+-        "        string text {"
+-        "            write with print_event;"
+-        "            default \"Hallo\";"
+-        "        }"
+-        "        uint32 Other = 123;"
+-        "    }"
+-        "}";
+-
+-    amxd_dm_init(&dm);
+-    amxo_parser_init(&parser);
+-
+-    assert_int_equal(amxo_parser_parse_string(&parser, odl, amxd_dm_get_root(&dm)), 0);
+-    assert_int_equal(amxo_parser_get_status(&parser), amxd_status_ok);
+-
+-    amxo_parser_clean(&parser);
+-    amxd_dm_clean(&dm);
+-}
+-
+ void test_populate_section_generates_events(UNUSED void** state) {
+     amxd_dm_t dm;
+     amxo_parser_t parser;
+diff --git a/test/amxo_event_subscription/test_events.h b/test/amxo_event_subscription/test_events.h
+index c8b06a30cc56..a8d840b8f7f4 100644
+--- a/test/amxo_event_subscription/test_events.h
++++ b/test/amxo_event_subscription/test_events.h
+@@ -63,10 +63,7 @@
+ 
+ void test_event_subscription(void** state);
+ void test_event_subscription_filter(void** state);
+-void test_deprecated_event_subscription_write_with_object(void** state);
+-void test_deprecated_event_subscription_write_with_param(void** state);
+ void test_subscription_warns_if_function_not_resolved(void** state);
+-void test_deprecated_subscription_warns_if_function_not_resolved(void** state);
+ void test_populate_section_generates_events(void** state);
+ void test_events_are_in_correct_order(void** state);
+ 
+diff --git a/test/amxo_event_subscription/test_main.c b/test/amxo_event_subscription/test_main.c
+index 733cc3af0da5..ea8c3d8763e7 100644
+--- a/test/amxo_event_subscription/test_main.c
++++ b/test/amxo_event_subscription/test_main.c
+@@ -69,10 +69,7 @@ int main(void) {
+     const struct CMUnitTest tests[] = {
+         cmocka_unit_test(test_event_subscription),
+         cmocka_unit_test(test_event_subscription_filter),
+-        cmocka_unit_test(test_deprecated_event_subscription_write_with_object),
+-        cmocka_unit_test(test_deprecated_event_subscription_write_with_param),
+         cmocka_unit_test(test_subscription_warns_if_function_not_resolved),
+-        cmocka_unit_test(test_deprecated_subscription_warns_if_function_not_resolved),
+         cmocka_unit_test(test_populate_section_generates_events),
+         cmocka_unit_test(test_events_are_in_correct_order),
+     };
+diff --git a/test/amxo_valid_odl_full/test_valid.odl b/test/amxo_valid_odl_full/test_valid.odl
+index a9b093725a32..6c662ba6277e 100644
+--- a/test/amxo_valid_odl_full/test_valid.odl
++++ b/test/amxo_valid_odl_full/test_valid.odl
+@@ -198,7 +198,7 @@ import "test_plugin.so" as test_plugin;
+             int32 TestParam {
+                 constraint range [ -10, 10 ];
+                 constraint custom test_dummy_action using "test_plugin";
+-                read with test_dummy_action;
++                on action read call test_dummy_action;
+             }
+         }
+     }
