@@ -1,13 +1,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=libtr69-engine
-PKG_VERSION:=v0.4.1
+PKG_VERSION:=v0.7.0
 SHORT_DESCRIPTION:=libraries to define and implement the ACS RPCs methods and data parser
 
-PKG_SOURCE:=libtr69-engine-v0.4.1.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/soft.at.home/libraries/libtr69-engine/-/archive/v0.4.1
-PKG_HASH:=b11e30e9d349b4b134ff8d5fcdb2d0751876ef97aff9bd4fb6d246d1e9e854ea
-PKG_BUILD_DIR:=$(BUILD_DIR)/libtr69-engine-v0.4.1
+PKG_SOURCE:=libtr69-engine-v0.7.0.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/libraries/libtr69-engine/-/archive/v0.7.0
+PKG_HASH:=556f63feb99008f1670b236ee6a42dd75be2c628fa5b1c42024006cebddb432b
+PKG_BUILD_DIR:=$(BUILD_DIR)/libtr69-engine-v0.7.0
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=Apache-2.0
 PKG_LICENSE_FILES:=LICENSE
