@@ -20,7 +20,8 @@ include $(INCLUDE_DIR)/cmake.mk
 
 define Package/prplmesh
 	SECTION:=net
-	CATEGORY:=Network
+	CATEGORY:=prplmesh
+	SUBMENU:=Modules
 	TITLE:=prplmesh
 	URL:=https://gitlab.com/prpl-foundation/prplmesh/prplMesh/-/blob/master/README.md
 	MAINTAINER:=prplfoundation
