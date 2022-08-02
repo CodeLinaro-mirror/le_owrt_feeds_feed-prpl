@@ -5,9 +5,9 @@ PKG_VERSION:=3.1.0
 PKG_RELEASE:=1
 PKG_REV:=$(PKG_VERSION)
 
-PKG_SOURCE:=prplMesh-$(PKG_REV).tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/prplmesh/prplMesh/-/archive/$(PKG_REV)
-PKG_HASH:=fe3f2a15bd0462b12b67bd6399f8c641512c5e49477629b8655664819dd68ec9
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/prplmesh/prplMesh.git
+PKG_SOURCE_PROTO:=git
+PKG_SOURCE_VERSION:=a5523f4cb382bc97746c0c68ecadbdc3521ade64
 PKG_BUILD_DIR:=$(BUILD_DIR)/prplMesh-$(PKG_REV)
 
 PKG_CONFIG_DEPENDS:= \
