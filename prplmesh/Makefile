@@ -1,14 +1,14 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=prplmesh
-PKG_VERSION:=3.1.0
+PKG_VERSION:=c2eeb6e96f9834f6d1d0bb770bc9dc61088f2372
 PKG_RELEASE:=1
 PKG_REV:=$(PKG_VERSION)
 
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/prplmesh/prplMesh.git
-PKG_MIRROR_HASH:=c07d9c66e9faa1c737504057fbf10bec4e780228589ba269e26b5d5998a43f04
 PKG_SOURCE_PROTO:=git
-PKG_SOURCE_VERSION:=a5523f4cb382bc97746c0c68ecadbdc3521ade64
+PKG_SOURCE_URL:=git@gitlab.com:prpl-foundation/prplmesh/prplMesh.git
+PKG_SOURCE_VERSION:=$(PKG_VERSION)
+PKG_BUILD_DIR:=$(BUILD_DIR)/prplMesh-$(PKG_REV)
 
 PKG_CONFIG_DEPENDS:= \
 	CONFIG_WIRELESS_STA \
