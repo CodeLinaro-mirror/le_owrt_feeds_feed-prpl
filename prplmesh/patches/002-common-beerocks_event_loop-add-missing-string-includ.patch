@@ -1,0 +1,32 @@
+From 08992e117f4c3d375b737569f68a837fc6e722a3 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Rapha=C3=ABl=20M=C3=A9lotte?= <raphael.melotte@mind.be>
+Date: Thu, 9 Jun 2022 12:02:00 +0200
+Subject: [PATCH] common: beerocks_event_loop: add missing string include
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+It fixes the following error, which can occur when compiling with
+Ninja with a higher number of threads:
+
+../common/beerocks/bcl/include/bcl/beerocks_event_loop.h:60:14: error: ‘string’ in namespace ‘std’ does not name a type
+   60 |         std::string name;
+
+Signed-off-by: Raphaël Mélotte <raphael.melotte@mind.be>
+(cherry picked from commit 281432f114b1391cc7d449154664f40273ea0158)
+---
+ common/beerocks/bcl/include/bcl/beerocks_event_loop.h | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/common/beerocks/bcl/include/bcl/beerocks_event_loop.h b/common/beerocks/bcl/include/bcl/beerocks_event_loop.h
+index adc006850c74..5f23992d06b1 100644
+--- a/common/beerocks/bcl/include/bcl/beerocks_event_loop.h
++++ b/common/beerocks/bcl/include/bcl/beerocks_event_loop.h
+@@ -10,6 +10,7 @@
+ #define _BEEROCKS_EVENT_LOOP_H_
+ 
+ #include <functional>
++#include <string>
+ 
+ namespace beerocks {
+ 
