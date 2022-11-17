@@ -1,7 +1,7 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=prplmesh
-PKG_VERSION:=3.1.1
+PKG_VERSION:=feature/PPM-2375-make-DataElements-datamodel-dynamic
 PKG_RELEASE:=1
 PKG_REV:=$(PKG_VERSION)
 
@@ -40,7 +40,8 @@ define Package/prplmesh
 		+uci \
 		+ubus \
 		+ubox \
-		+ebtables
+		+ebtables \
+		+tr181-device
 #	intel_mips specific dependencies:
 	DEPENDS+= \
 		+TARGET_intel_mips:dwpal_6x-uci \
@@ -67,6 +68,16 @@ define Package/prplmesh/config
 	source "$(SOURCE)/Config.in"
 endef
 
+#alter the config file if CONTROLLER_ROOT_DM is set
+define prepareInitFiles
+	$(SED) 's,DEFAULT_CONTROLLER_ROOT_DM:="",DEFAULT_CONTROLLER_ROOT_DM:=$(CONFIG_PRPL_CONTROLLER_ROOT_PATH),g' files/etc/init.d/prplmesh
+endef
+
+define Build/Prepare
+	$(call prepareInitFiles)
+	$(call Build/Prepare/Default,)
+endef
+
 CMAKE_OPTIONS+= \
 	-DTARGET_PLATFORM=openwrt \
 	-DCMAKE_INSTALL_PREFIX=/opt/prplmesh \
@@ -74,6 +85,7 @@ CMAKE_OPTIONS+= \
 	-DPLATFORM_STAGING_DIR=$(STAGING_DIR) \
 	-DPLATFORM_INCLUDE_DIR=$(STAGING_DIR)/usr/include \
 	-DBUILD_TESTS=ON \
+	-DCONTROLLER_ROOT_DM=$(CONFIG_PRPL_CONTROLLER_ROOT_PATH)
 
 ifeq ($(wildcard $(PKG_BUILD_DIR)/.source_dir),)
 	CMAKE_OPTIONS += -DPRPLMESH_REVISION=$(PKG_REV)
