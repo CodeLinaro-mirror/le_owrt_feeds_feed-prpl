@@ -119,6 +119,7 @@ generate:
       pcm-manager
       rlyeh
       routing-manager
+      ssh-server
       syslog-ng
       time-manager
       timingila
