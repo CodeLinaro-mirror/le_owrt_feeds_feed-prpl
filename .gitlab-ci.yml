@@ -98,6 +98,7 @@ generate:
       mod-sahtrace
       mod-vlan-ioctl
       mod-vlan-uci
+      mod-xpon-prpl
       multisettings
       netdev-plugin
       netmodel
