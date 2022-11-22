@@ -75,6 +75,7 @@ generate:
       libipat
       libnetmodel
       libocispec
+      libpcp
       libqoscommon
       librlyeh
       libqosmod
