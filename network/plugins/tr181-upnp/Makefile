@@ -38,6 +38,7 @@ define Package/$(PKG_NAME)
   DEPENDS += +libsahtrace
   DEPENDS += +amxrt
   DEPENDS += +mod-fw-amx
+  DEPENDS += +miniupnpd
   MENU:=1
 endef
 
