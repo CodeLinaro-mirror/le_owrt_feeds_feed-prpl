@@ -21,12 +21,12 @@ include $(INCLUDE_DIR)/package.mk
 define Package/obuspa/config
   config OBUSPA_MQTT
      depends on PACKAGE_obuspa
-     bool "  Enable MQTT Message Support"
+     bool "Enable MQTT Message Support"
         default n
 
   config OBUSPA_COAP
      depends on PACKAGE_obuspa
-     bool "  Enable COAP Message Support"
+     bool "Enable COAP Message Support"
         default n
 endef
 

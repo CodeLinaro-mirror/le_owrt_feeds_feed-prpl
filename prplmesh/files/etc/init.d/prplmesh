@@ -5,6 +5,11 @@
 START=99
 NAME=prplmesh
 
+#use the value of DEFAULT_CONTROLLER_ROOT_DM if set to bind prplmesh datamodel with external proxy (tr181-device plugin)
+#the value is not empty if it is something else than the default one : Device.WiFi.DataElements.
+
+DEFAULT_CONTROLLER_ROOT_DM:="Device.WiFi.DataElements"
+
 #####################################
 # Helper functions for wlan ready
 #####################################
