@@ -1,13 +1,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=netmodel
-PKG_VERSION:=v2.3.0
+PKG_VERSION:=v2.5.0
 SHORT_DESCRIPTION:=Network Model plugin
 
-PKG_SOURCE:=netmodel-v2.3.0.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/netmodel/-/archive/v2.3.0
-PKG_HASH:=0ea9b9449ef7b741fb8079d108f9bfa4a2450bddc80b21c986a5106359241cec
-PKG_BUILD_DIR:=$(BUILD_DIR)/netmodel-v2.3.0
+PKG_SOURCE:=netmodel-v2.5.0.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/netmodel/-/archive/v2.5.0
+PKG_HASH:=e75d48c4ff6f5953d1f51b71b37ffee3d7f0d5b56c5218039bcc131ed95cdc32
+PKG_BUILD_DIR:=$(BUILD_DIR)/netmodel-v2.5.0
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE
