@@ -1,26 +1,24 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=prplmesh
-PKG_VERSION:=3.1.1
-PKG_RELEASE:=1
-PKG_REV:=$(PKG_VERSION)
 
-PKG_SOURCE:=prplMesh-$(PKG_REV).tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/prplmesh/prplMesh/-/archive/$(PKG_REV)
-PKG_HASH:=ecf5cd882c8c34d26a007b8dda8a92a73aff408f5c2aa0f6ad5c1624845c02da
-PKG_BUILD_DIR:=$(BUILD_DIR)/prplMesh-$(PKG_REV)
+PKG_SOURCE_PROTO:=git
+PKG_SOURCE_URL=https://gitlab.com/prpl-foundation/prplmesh/prplMesh.git
+PKG_MIRROR_HASH:=1b875efd7d675d74a56602f57dd27093e2feef8761ba28b567e2d2f43db14b48
+PKG_SOURCE_DATE:=2022-11-22
+PKG_SOURCE_VERSION:=0e794290278c027e670185684a2aa46234c977c8
 
 PKG_CONFIG_DEPENDS:= \
 	CONFIG_WIRELESS_STA \
 	CONFIG_TARGET_intel_mips \
 	CONFIG_TARGET_brcmbca \
-	CONFIG_USE_PRPLMESH_WHM \
 	CONFIG_PACKAGE_libamxb
 
 CMAKE_BINARY_SUBDIR:=build
 
 include $(INCLUDE_DIR)/package.mk
 include $(INCLUDE_DIR)/cmake.mk
+PKG_BUILD_DIR:=$(BUILD_DIR)/$(PKG_NAME)-$(PKG_VERSION)
 
 define Package/prplmesh
 	SECTION:=net
@@ -50,15 +48,10 @@ define Package/prplmesh
 #	non-intel_mips neither broadcom dependencies:
 	DEPENDS+= \
 		+!(TARGET_intel_mips||TARGET_brcmbca):hostapd-openssl \
-		+!(TARGET_intel_mips||TARGET_brcmbca):hostapd-utils \
 		+!(TARGET_intel_mips||TARGET_brcmbca):wpa-supplicant-openssl
 #	The ambiorix library is optional, select it if libamxb is selected:
-	DEPENDS+= +PACKAGE_libamxb:libamxb \
-		+PACKAGE_libamxb:libamxc \
-		+PACKAGE_libamxb:libamxd \
-		+PACKAGE_libamxb:libamxo \
-		+PACKAGE_libamxb:libamxp \
-		+PACKAGE_libamxb:mod-amxb-ubus
+	DEPENDS+= +PACKAGE_mod-amxb-ubus:mod-amxb-ubus \
+		+PACKAGE_libamxb:libamxo 
 #	pwhm dependency:
 	DEPENDS+= +USE_PRPLMESH_WHM:pwhm
 endef
