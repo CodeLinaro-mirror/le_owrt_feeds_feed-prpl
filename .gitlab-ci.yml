@@ -51,6 +51,7 @@ generate:
       ethernet-manager
       firewall4
       fcgi
+      gmap-client
       gmap-mibs-common
       gmap-mod-ethernet-dev
       gmap-mod-name-selector
