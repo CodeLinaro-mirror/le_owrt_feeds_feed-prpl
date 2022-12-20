@@ -122,6 +122,7 @@ generate:
       obuspa
       odl-generator
       owsd
+      packet-interception
       pcm-manager
       rlyeh
       routing-manager
