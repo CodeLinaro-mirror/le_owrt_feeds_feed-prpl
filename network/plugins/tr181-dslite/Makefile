@@ -1,13 +1,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=tr181-dslite
-PKG_VERSION:=v0.5.6
+PKG_VERSION:=v0.4.6
 SHORT_DESCRIPTION:=TR-181 compatible DSLite plugin
 
-PKG_SOURCE:=tr181-dslite-v0.5.6.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-dslite/-/archive/v0.5.6
-PKG_HASH:=83fed32985c7ac00e7e293196d5c38024e846d89be3b58e8f8898788aa95bcb4
-PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-dslite-v0.5.6
+PKG_SOURCE:=tr181-dslite-v0.4.6.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-dslite/-/archive/v0.4.6
+PKG_HASH:=067cc6e4e936051ccef44b35dd3be3d56fe64e61b214a3692af5832973b70eb3
+PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-dslite-v0.4.6
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE
@@ -38,7 +38,7 @@ define Package/$(PKG_NAME)
   DEPENDS += +amxrt
   DEPENDS += +mod-netmodel
   DEPENDS += +libnetmodel
-  DEPENDS += +libcares
+  DEPENDS += +libcares1
   DEPENDS += +kmod-ip6-tunnel
   DEPENDS += +kmod-iptunnel6
   MENU:=1
