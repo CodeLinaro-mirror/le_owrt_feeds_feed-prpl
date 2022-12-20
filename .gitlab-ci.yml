@@ -72,6 +72,7 @@ generate:
       libfwrules
       libgmap-client
       libipat
+      libnetlink-utils
       libnetmodel
       libocispec
       libqoscommon
