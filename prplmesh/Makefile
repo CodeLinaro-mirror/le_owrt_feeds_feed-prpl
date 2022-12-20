@@ -49,9 +49,9 @@ define Package/prplmesh
 		+TARGET_intel_mips:bridge-ugw
 #	non-intel_mips neither broadcom dependencies:
 	DEPENDS+= \
-		+!(TARGET_intel_mips||TARGET_brcmbca || TARGET_intel_x86):hostapd-openssl \
-		+!(TARGET_intel_mips||TARGET_brcmbca || TARGET_intel_x86):hostapd-utils \
-		+!(TARGET_intel_mips||TARGET_brcmbca || TARGET_intel_x86):wpa-supplicant-openssl
+		+!(TARGET_intel_mips||TARGET_brcmbca||TARGET_intel_x86_lgm):hostapd-openssl \
+		+!(TARGET_intel_mips||TARGET_brcmbca||TARGET_intel_x86_lgm):hostapd-utils \
+		+!(TARGET_intel_mips||TARGET_brcmbca||TARGET_intel_x86_lgm):wpa-supplicant-openssl
 #	The ambiorix library is optional, select it if libamxb is selected:
 	DEPENDS+= +PACKAGE_libamxb:libamxb \
 		+PACKAGE_libamxb:libamxc \
