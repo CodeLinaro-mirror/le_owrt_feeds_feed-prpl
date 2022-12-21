@@ -41,13 +41,13 @@ define Package/prplmesh
 		+ubus \
 		+ubox \
 		+ebtables
-#	intel_mips specific dependencies:
+#	specific dependencies if platform is either intel_mips or intel_x86_lgm:
 	DEPENDS+= \
-		+TARGET_intel_mips:dwpal_6x-uci \
-		+TARGET_intel_mips:iwlwav-hostap-uci \
-		+TARGET_intel_mips:libsafec3 \
-		+TARGET_intel_mips:bridge-ugw
-#	non-intel_mips neither broadcom dependencies:
+		+(TARGET_intel_mips||TARGET_intel_x86_lgm):dwpal_6x-uci \
+		+(TARGET_intel_mips||TARGET_intel_x86_lgm):iwlwav-hostap-uci \
+		+(TARGET_intel_mips||TARGET_intel_x86_lgm):libsafec3 \
+		+(TARGET_intel_mips||TARGET_intel_x86_lgm):bridge-ugw
+#	dependencies which are not needed for intel_mips, Broadcom, intel_x86_lgm platforms:
 	DEPENDS+= \
 		+!(TARGET_intel_mips||TARGET_brcmbca||TARGET_intel_x86_lgm):hostapd-openssl \
 		+!(TARGET_intel_mips||TARGET_brcmbca||TARGET_intel_x86_lgm):hostapd-utils \
