@@ -38,8 +38,6 @@ generate:
       amx-cli
       amxo-cg
       amxrt
-      bbf
-      bbfd
       c-ares1
       cthulhu
       cthulhu-lxc
@@ -48,7 +46,7 @@ generate:
       dhcpv4-manager
       dhcpv6s-manager
       ethernet-manager
-      firewall4
+      fcgi
       gmap-client
       gmap-mibs-common
       gmap-mod-ethernet-dev
@@ -86,10 +84,7 @@ generate:
       libqosnode
       libsahtrace
       libtr69-engine
-      libtrace
       libwebsockets4
-      luci-mod-simple
-      luci-theme-prpl
       moca-manager
       mod-amxb-ubus
       mod-ba-cli
@@ -122,9 +117,7 @@ generate:
       netmodel-netdev
       netmodel-ppp
       netmodel-vlan
-      obuspa
       odl-generator
-      owsd
       packet-interception
       pcm-manager
       rlyeh
@@ -156,8 +149,6 @@ generate:
       tr181-usermanagement
       tr181-xpon
       ucode
-      ucwmp
-      udrone
       uriparser
       wan-autosensing
       wan-manager
