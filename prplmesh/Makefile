@@ -16,7 +16,8 @@ PKG_CONFIG_DEPENDS:= \
 	CONFIG_TARGET_intel_mips \
 	CONFIG_TARGET_brcmbca \
 	CONFIG_USE_PRPLMESH_WHM \
-	CONFIG_PACKAGE_libamxb
+	CONFIG_PACKAGE_libamxb \
+	CONFIG_TARGET_intel_x86_lgm
 
 CMAKE_BINARY_SUBDIR:=build
 
@@ -46,17 +47,17 @@ define Package/prplmesh
 		+ubus \
 		+ubox \
 		+ebtables
-#	intel_mips specific dependencies:
+#	UGW specific dependencies:
 	DEPENDS+= \
-		+TARGET_intel_mips:dwpal_6x-uci \
-		+TARGET_intel_mips:iwlwav-hostap-uci \
-		+TARGET_intel_mips:libsafec3 \
-		+TARGET_intel_mips:bridge-ugw
+		+(TARGET_intel_mips||TARGET_intel_x86_lgm):dwpal_6x-uci \
+		+(TARGET_intel_mips||TARGET_intel_x86_lgm):iwlwav-hostap-uci \
+		+(TARGET_intel_mips||TARGET_intel_x86_lgm):libsafec3 \
+		+(TARGET_intel_mips||TARGET_intel_x86_lgm):bridge-ugw
 #	non-intel_mips neither broadcom dependencies:
 	DEPENDS+= \
-		+!(TARGET_intel_mips||TARGET_brcmbca):hostapd-openssl \
-		+!(TARGET_intel_mips||TARGET_brcmbca):hostapd-utils \
-		+!(TARGET_intel_mips||TARGET_brcmbca):wpa-supplicant-openssl
+		+!(TARGET_intel_mips||TARGET_brcmbca||TARGET_intel_x86_lgm):hostapd-openssl \
+		+!(TARGET_intel_mips||TARGET_brcmbca||TARGET_intel_x86_lgm):hostapd-utils \
+		+!(TARGET_intel_mips||TARGET_brcmbca||TARGET_intel_x86_lgm):wpa-supplicant-openssl
 #	The ambiorix library is optional, select it if libamxb is selected:
 	DEPENDS+= +PACKAGE_libamxb:libamxb \
 		+PACKAGE_libamxb:libamxc \
@@ -105,6 +106,10 @@ endif
 endif
 
 ifeq ($(CONFIG_TARGET_intel_mips),y)
+	CMAKE_OPTIONS+= -DBWL_TYPE=DWPAL \
+		-DTARGET_PLATFORM_TYPE=ugw \
+		-DCMAKE_FIND_ROOT_PATH="${STAGING_DIR}/opt/intel;${CMAKE_FIND_ROOT_PATH}"
+else ifeq ($(CONFIG_TARGET_intel_x86_lgm),y)
 	CMAKE_OPTIONS+= -DBWL_TYPE=DWPAL \
 		-DTARGET_PLATFORM_TYPE=ugw \
 		-DCMAKE_FIND_ROOT_PATH="${STAGING_DIR}/opt/intel;${CMAKE_FIND_ROOT_PATH}"
