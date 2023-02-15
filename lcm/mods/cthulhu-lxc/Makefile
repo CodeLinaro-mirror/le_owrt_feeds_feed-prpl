@@ -28,7 +28,8 @@ define Package/$(PKG_NAME)
   DEPENDS += +libamxd
   DEPENDS += +libamxo
   DEPENDS += +libsahtrace
-  DEPENDS += +liblxc
+  DEPENDS += +liblxc4
+  DEPENDS += +lxc4
   DEPENDS += +libcthulhu
   DEPENDS += +yajl
   MENU:=1
