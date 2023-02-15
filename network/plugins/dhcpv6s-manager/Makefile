@@ -1,13 +1,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=dhcpv6s-manager
-PKG_VERSION:=v0.10.1
+PKG_VERSION:=v0.9.14
 SHORT_DESCRIPTION:=Implementation of Device
 
-PKG_SOURCE:=tr181-dhcpv6s-v0.10.1.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-dhcpv6s/-/archive/v0.10.1
-PKG_HASH:=7fbbbc8d98e0e7c192bd613f3dfc43efde2dff6df0206ddb72bcdf41e8e3b082
-PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-dhcpv6s-v0.10.1
+PKG_SOURCE:=tr181-dhcpv6s-v0.9.14.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-dhcpv6s/-/archive/v0.9.14
+PKG_HASH:=11edef390fe02aef3de74aa446fe73fbf1ed739b72f843818b3eab4f67da920b
+PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-dhcpv6s-v0.9.14
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE

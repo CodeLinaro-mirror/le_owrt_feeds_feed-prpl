@@ -1,13 +1,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=moca-manager
-PKG_VERSION:=v0.3.0
+PKG_VERSION:=v0.2.3
 SHORT_DESCRIPTION:=MoCA plugin
 
-PKG_SOURCE:=tr181-moca-v0.3.0.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-moca/-/archive/v0.3.0
-PKG_HASH:=2022753a0ca8dee8fc99fcbf89aed752a65d3d19cb289180c07c6442c9178d60
-PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-moca-v0.3.0
+PKG_SOURCE:=tr181-moca-v0.2.3.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-moca/-/archive/v0.2.3
+PKG_HASH:=e5b94b240c1b1cc5edb046b54f68c06aa5255804d83c5650384a56053768bdbd
+PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-moca-v0.2.3
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE

@@ -1,13 +1,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=multisettings
-PKG_VERSION:=v0.7.2
+PKG_VERSION:=v0.7.0
 SHORT_DESCRIPTION:=multisettings plugin
 
-PKG_SOURCE:=multisettings-v0.7.2.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/multisettings/-/archive/v0.7.2
-PKG_HASH:=4b9b68568759ccc0bfac5f1cdc83fd9cceb02009c175014373e2258af5639f4d
-PKG_BUILD_DIR:=$(BUILD_DIR)/multisettings-v0.7.2
+PKG_SOURCE:=multisettings-v0.7.0.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/multisettings/-/archive/v0.7.0
+PKG_HASH:=cac4f4500d5c69f116be4b6f70fe1e504169f10af4f7c3446f561c037bd48ec6
+PKG_BUILD_DIR:=$(BUILD_DIR)/multisettings-v0.7.0
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE

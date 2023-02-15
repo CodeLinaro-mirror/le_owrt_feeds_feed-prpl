@@ -1,13 +1,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=tr181-dns
-PKG_VERSION:=v1.1.7
+PKG_VERSION:=v0.6.5
 SHORT_DESCRIPTION:=dns plugin
 
-PKG_SOURCE:=tr181-dns-v1.1.7.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-dns/-/archive/v1.1.7
-PKG_HASH:=0f3393ea9f835804c8c295ea8caa94fe3d6acc77439e32c86bcac24ea54c79b0
-PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-dns-v1.1.7
+PKG_SOURCE:=tr181-dns-v0.6.5.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-dns/-/archive/v0.6.5
+PKG_HASH:=859d4b22f4f1d51c230deffe708572f3f9d44aba1a4291ce6183338f8fdd1784
+PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-dns-v0.6.5
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE
@@ -41,7 +41,6 @@ define Package/$(PKG_NAME)
   DEPENDS += +amxrt
   DEPENDS += +mod-dmext
   DEPENDS += +mod-fw-amx
-  DEPENDS += +rpcd
   MENU:=1
 endef
 

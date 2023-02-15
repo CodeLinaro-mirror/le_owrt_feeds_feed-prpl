@@ -1,13 +1,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=tr181-ppp
-PKG_VERSION:=v0.9.5
+PKG_VERSION:=v0.8.1
 SHORT_DESCRIPTION:=TR-181 compatible PPP plugin
 
-PKG_SOURCE:=tr181-ppp-v0.9.5.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-ppp/-/archive/v0.9.5
-PKG_HASH:=23a5e086e89a8a3b1bff37d9ca47047be5b7fc80c8e7f622a84f1fce8de778c2
-PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-ppp-v0.9.5
+PKG_SOURCE:=tr181-ppp-v0.8.1.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-ppp/-/archive/v0.8.1
+PKG_HASH:=61b90a9bc9fd9af2c9813ca57fabf45b4697fc0fcde51ac295dbdb9fd09b8d01
+PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-ppp-v0.8.1
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE
