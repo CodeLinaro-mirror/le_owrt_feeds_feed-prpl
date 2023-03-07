@@ -252,7 +252,7 @@ build prplmesh with mvebu-cortexa9 SDK:
   variables:
     CI_SDK_IMAGE: registry.gitlab.com/prpl-foundation/prplos/prplos/$CI_DESIGNATED_BRANCH/sdk-mvebu-cortexa9:latest
 
-build prplmesh with x86-64 SDK:
+.build prplmesh with x86-64 OpenWrt 22.03.2 SDK:
   rules:
     - !reference [generate, rules]
     - !reference [.expensive_job_rules, rules]
