@@ -82,6 +82,7 @@ generate:
       libqoscommon
       librlyeh
       libqosmod
+      libqosmodule
       libqosnode
       libsahtrace
       libtr69-engine
