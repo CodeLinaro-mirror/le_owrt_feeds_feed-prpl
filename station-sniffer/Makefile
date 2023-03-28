@@ -5,13 +5,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=station-sniffer
-PKG_VERSION:=2022-11-08
+PKG_VERSION:=2023-03-28
 PKG_RELEASE:=1
 
 PKG_SOURCE_PROTO:=git
 PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/prplmesh/stationsniffer.git
-PKG_SOURCE_VERSION:=bf9a4c1f05b9c03d5a0735cf3d4c926afd479591
-PKG_MIRROR_HASH:=b428eb95775d7f4a2cedfe80bd8022d7c5ef6986a373d1e6cf0a9ed1dfe8cfdf
+PKG_SOURCE_VERSION:=d2d3cb3c55ac6f89b9e504827909b9961a5e9dab
+PKG_MIRROR_HASH:=3e100478b2afc36e8827b71351f21ffc6de067b19ab27c8c56ca1c848b52dbba
 
 PKG_MAINTAINER:=Tucker Polomik <t.polomik@cablelabs.com tuckerpo@buffalo.edu>
 PKG_LICENSE:=BSD-2-Clause
@@ -27,7 +27,8 @@ define Package/station-sniffer
 		+libpcap \
 		+libradiotap \
 		+libstdcpp \
-		+libpthread
+		+libpthread \
+		+libnl
 endef
 
 define Package/station-sniffer/description
