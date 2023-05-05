@@ -5,13 +5,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=station-sniffer
-PKG_VERSION:=2023-04-11
+PKG_VERSION:=2023-05-05
 PKG_RELEASE:=1
 
 PKG_SOURCE_PROTO:=git
 PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/prplmesh/stationsniffer.git
-PKG_SOURCE_VERSION:=fa582e973e68c5826be6d4ca61e164169afb59ca
-PKG_MIRROR_HASH:=26efdd4409bf7ed363fd85887b456613c4bcc6c87a294d9399f43614e26d56b3
+PKG_SOURCE_VERSION:=7a57e5e19fd32ef2b61b3df20b85ec1c25c09aaf
+PKG_MIRROR_HASH:=25b40ec10071c0c86b9ca6b3615c74423f2e8b37f0740f30e72c9883c931d91a
 
 PKG_MAINTAINER:=Tucker Polomik <t.polomik@cablelabs.com tuckerpo@buffalo.edu>
 PKG_LICENSE:=BSD-2-Clause
