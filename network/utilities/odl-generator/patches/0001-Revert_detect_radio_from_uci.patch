@@ -1,0 +1,166 @@
+From bf30a7f9689614eef91559b25ee5de76789ad0a7 Mon Sep 17 00:00:00 2001
+From: Marouan MCHARFI <marouan.mcharfi_ext@softathome.com>
+Date: Tue, 20 Jun 2023 17:27:19 +0200
+Subject: [PATCH] Revert_detect_radio_from_uci
+
+Revert "Issue: HOP-3166 detect radio devs and freqBands from uci"
+
+This reverts commit a0a3c63d0e708bab6b62eeefcb159bfe38515ff8.
+---
+ files/netlayout_from_uci.sh | 73 ++++---------------------------------
+ 1 file changed, 8 insertions(+), 65 deletions(-)
+
+diff --git a/files/netlayout_from_uci.sh b/files/netlayout_from_uci.sh
+index 9f24dda..e01f625 100755
+--- a/files/netlayout_from_uci.sh
++++ b/files/netlayout_from_uci.sh
+@@ -26,29 +26,12 @@ netlayout_add_itf_description()
+ 	local itf_alias=$1
+ 	local itf_name=$2
+ 	local itf_type=$3
+-	local itf_operFreq=$4
+-	local itf_ssid=$5
+ 
+ 	json_select Interfaces	
+ 	json_add_object 
+ 	json_add_string Alias $itf_alias
+ 	json_add_string Name $itf_name
+ 	json_add_string Type $itf_type
+-	[ ! -z "$itf_operFreq" ] && json_add_string OperatingFrequency $itf_operFreq
+-	[ ! -z "$itf_ssid" ] && json_add_string SSID $itf_ssid
+-	json_close_object
+-	json_select ..
+-}
+-
+-netlayout_add_radio_description()
+-{
+-	local rad_alias=$1
+-	local rad_operFreq=$2
+-
+-	json_select Radios
+-	json_add_object
+-	json_add_string Alias $rad_alias
+-	json_add_string OperatingFrequency $rad_operFreq
+ 	json_close_object
+ 	json_select ..
+ }
+@@ -94,42 +77,22 @@ netlayout_add_wireless_itf()
+ 	local itf_name=$1 
+ 	local linux_itf=$2
+ 	local network=$3
+-	local operFreq=$4
+-	local ssid=$5
+ 
+ 	#first add wireless interface description
+-	netlayout_add_itf_description "$(echo $itf_name | tr 'a-z' 'A-Z')" "${linux_itf}" "wireless" "${operFreq}" "${ssid}"
++	netlayout_add_itf_description "$(echo $itf_name | tr 'a-z' 'A-Z')" "${itf_name}" "wireless"
+ 	
+ 	#then if interface is part of lan or guest network add it to corresponding bridge
+ 	if [ "${network}" = "lan" ] ; then
+-		netlayout_add_itf_to_bridge "Lan" "${itf_name}" "${linux_itf}"
++		netlayout_add_itf_to_bridge "Lan" "wlan_port${wlan_port_idx}" "${itf_name}"
+ 		wlan_port_idx=$((wlan_port_idx+1))
+ 	elif [ "${network}" = "guest" ] ; then
+-		netlayout_add_itf_to_bridge "Guest" "${itf_name}" "${linux_itf}"
++		netlayout_add_itf_to_bridge "Guest" "guest_wl${guest_wl_idx}" "${itf_name}"
+ 		guest_wl_idx=$((guest_wl_idx+1))
+ 	elif [ "${network}" = "lcm" ] ; then
+ 		netlayout_add_itf_to_bridge "Lcm" "${itf_name}" "${linux_itf}"
+ 	fi
+ }
+ 
+-netlayout_add_wireless_radio()
+-{
+-	local name=$1
+-	local operFreq=$2
+-	netlayout_add_radio_description "${name}" "${operFreq}"
+-}
+-
+-netlayout_add_wireless_entries()
+-{
+-	local type=$1
+-	shift;
+-	if [ "${type}" == "INTERFACE" ]; then
+-		netlayout_add_wireless_itf $*
+-	elif [ "${type}" == "RADIO" ]; then
+-		netlayout_add_wireless_radio $*
+-	fi
+-}
+-
+ netlayout_add_wireless_itfs()
+ {
+ 	wlan_port_idx=0
+@@ -140,27 +103,20 @@ netlayout_add_wireless_itfs()
+ 	
+ 		radname=vap["rad"];
+ 		vapIdx = radios[radname"_nbVap"]++;
+-		operFreq = radios[radname"_band"];
+ 		if ( vap["itf"] == "" ) { #build ifname if it was not provided as done in mac80211.sh 
+ 			radIdx = radios[radname"_radIdx"];
+ 			vap["itf"]= "wlan" radIdx;
+ 			if (vapIdx != 0) vap["itf"]= vap["itf"] "-" vapIdx;
+ 		}
+ 	
+-		printf "INTERFACE" ";" vap["name"] ";" vap["itf"] ";" vap["net"] ";" operFreq ";" vap["ssid"] " ";
++		printf vap["name"] ";" vap["itf"] ";" vap["net"] " ";
+ 		delete vap;
+ 	}
+-	function flush_rad(rad,radios){
+-		if ( rad == "" ) return;
+-		operFreq = radios[rad"_band"];
+-		printf "RADIO" ";" rad ";" operFreq " ";
+-	}
+-	BEGIN { FS="="; idxRad=0; currentVap["name"]=""; radname=""; } 
++	BEGIN { FS="="; idxRad=0; currentVap["name"]=""; } 
+ 	/wireless/ {
+ 		split($1,path,"."); gsub( "'","",$2);
+ 		
+ 		if ($2 == "wifi-device") {   # new radio section
+-			flush_rad(radname,arrRad);
+ 			radname=path[2];
+ 			arrRad[radname"_radIdx"]=idxRad++; 
+ 			arrRad[radname"_nbVap"]=0;
+@@ -168,28 +124,17 @@ netlayout_add_wireless_itfs()
+ 		if ($2 == "wifi-iface")  {   # new interface section
+ 			flush_vap(currentVap,arrRad);
+ 			currentVap["name"] = path[2];
+-		}
++		} 
+ 		if (path[3] == "device") { currentVap["rad"]= $2; }  #get radio reference
+ 		if (path[3] == "ifname") { currentVap["itf"]= $2; }  #get linux interface name 	
+ 		if (path[3] == "network") { currentVap["net"]= $2; }  #get associated network  
+-		if (path[3] == "ssid") { currentVap["ssid"]= $2; }  #get ssid
+-		if (path[3] == "hwmode") {
+-			if ($2 == "11g") { arrRad[radname"_band"]="2.4GHz"; }
+-			if ($2 == "11a") { arrRad[radname"_band"]="5GHz"; }
+-			if ($2 == "11ax") { arrRad[radname"_band"]="6GHz"; }
+-		}
+-		if (path[3] == "band") {
+-			if ($2 == "2g" || $2 == "2.4GHz") { arrRad[radname"_band"]="2.4GHz"; }
+-			if ($2 == "5g" || $2 == "5GHz") { arrRad[radname"_band"]="5GHz"; }
+-			if ($2 == "6g" || $2 == "6GHz") { arrRad[radname"_band"]="6GHz"; }
+-		}
+ 	}
+-	END { flush_vap(currentVap,arrRad); flush_rad(radname,arrRad); }
++	END { flush_vap(currentVap,arrRad); }
+ EOF
+  
+  	wifi_itfs=$(uci show wireless | awk "$awkscript" )
+   	for itf in $wifi_itfs; do
+-		netlayout_add_wireless_entries ${itf//;/ }
++		netlayout_add_wireless_itf ${itf//;/ }
+ 	done 
+ }
+ 
+@@ -221,8 +166,6 @@ netlayout_init()
+ 			json_close_array
+ 		json_close_object		
+ 	json_close_object
+-	json_add_array Radios
+-	json_close_array
+ }
+ 
+ 
+-- 
+2.25.1
+
