@@ -1,0 +1,26 @@
+From a0cfa00e19313ee3980435aa4f66ebc9a1bd6b9c Mon Sep 17 00:00:00 2001
+From: Marouan MCHARFI <marouan.mcharfi_ext@softathome.com>
+Date: Tue, 27 Jun 2023 17:43:08 +0200
+Subject: [PATCH 2/2] Use consistent array parameter declaration form
+
+Signed-off-by: Marouan MCHARFI <marouan.mcharfi_ext@softathome.com>
+---
+ src/wld_util.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/wld_util.c b/src/wld_util.c
+index d087364..4491e42 100644
+--- a/src/wld_util.c
++++ b/src/wld_util.c
+@@ -1980,7 +1980,7 @@ bool wldu_strStartsWith(const char* msg, const char* prefix) {
+     return strncmp(msg, prefix, strlen(prefix)) == 0;
+ }
+ 
+-int makeUUID_fromrandom(uint8_t* uuid) {
++int makeUUID_fromrandom(uint8_t uuid[UUID_LEN]) {
+     if(!get_random(uuid, UUID_LEN)) {
+         return -1;
+     }
+-- 
+2.25.1
+
