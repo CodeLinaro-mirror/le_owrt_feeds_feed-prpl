@@ -44,6 +44,7 @@ define Package/$(PKG_NAME)
   DEPENDS += +libamxo
   DEPENDS += +libamxb
   DEPENDS += +libamxa
+  DEPENDS += +libamxm
   DEPENDS += +fcgi
   MENU:=1
 endef

@@ -27,6 +27,7 @@ define Package/$(PKG_NAME)
   DEPENDS += +libamxp
   DEPENDS += +libamxb
   DEPENDS += +libamxo
+  DEPENDS += +libamxrt
   DEPENDS += +libevent2
   DEPENDS += +yajl
   MENU:=1
