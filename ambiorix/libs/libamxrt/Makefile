@@ -21,10 +21,13 @@ define Package/$(PKG_NAME)
   SUBMENU:=Libraries
   TITLE:=$(SHORT_DESCRIPTION)
   URL:=https://gitlab.com/prpl-foundation/components/ambiorix/libraries/libamxrt
+  DEPENDS += +libamxb
   DEPENDS += +libamxc
+  DEPENDS += +libamxj
   DEPENDS += +libamxp
   DEPENDS += +libamxo
-  DEPENDS += +libevent
+  DEPENDS += +libevent2
+  DEPENDS += +libcap-ng
   MENU:=1
 endef
 
