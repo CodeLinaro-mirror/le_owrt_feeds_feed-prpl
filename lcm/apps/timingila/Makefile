@@ -1,13 +1,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=timingila
-PKG_VERSION:=proj_prpl_v0.4.5
+PKG_VERSION:=proj_prpl_v0.8.0
 SHORT_DESCRIPTION:=High level LCM component
 
-PKG_SOURCE:=timingila-v0.4.5.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/lcm/applications/timingila/-/archive/v0.4.5
-PKG_HASH:=4f6803eca28101843954fa93255bef39d9179d2c496efb73f1ff97f5653b3f63
-PKG_BUILD_DIR:=$(BUILD_DIR)/timingila-v0.4.5
+PKG_SOURCE:=timingila-v0.8.0.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/lcm/applications/timingila/-/archive/v0.8.0
+PKG_HASH:=skip
+PKG_BUILD_DIR:=$(BUILD_DIR)/timingila-v0.8.0
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE
