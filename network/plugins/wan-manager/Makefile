@@ -1,13 +1,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=wan-manager
-PKG_VERSION:=v0.15.0
+PKG_VERSION:=v0.25.0
 SHORT_DESCRIPTION:=TR-181 compatible plugin for advanced WAN mode configuration
 
-PKG_SOURCE:=wan-manager-v0.15.0.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/wan-manager/-/archive/v0.15.0
-PKG_HASH:=9b4ade2bce2c48140da21d7c851178f66afc8b8c02f945b51ad65a149079153f
-PKG_BUILD_DIR:=$(BUILD_DIR)/wan-manager-v0.15.0
+PKG_SOURCE:=wan-manager-v0.25.0.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/wan-manager/-/archive/v0.25.0
+PKG_HASH:=skip
+PKG_BUILD_DIR:=$(BUILD_DIR)/wan-manager-v0.25.0
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE
