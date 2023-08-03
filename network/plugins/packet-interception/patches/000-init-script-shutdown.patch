@@ -1,0 +1,31 @@
+From 481c2aed251e3b01c156d7b4224143bf8817f1ab Mon Sep 17 00:00:00 2001
+From: sahbot <support.opensource@softathome.com>
+Date: Tue, 4 Jul 2023 17:06:30 +0200
+Subject: [PATCH] Issue: HOP-3784 Init script has no shutdown function [fix]
+
+GitOrigin-RevId: 0a1184325b37d0fc480164f6d3a804721201fd05
+---
+ scripts/packet-interception.sh |   8 ++-
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+diff --git a/scripts/packet-interception.sh b/scripts/packet-interception.sh
+index e6f74d1..ce9fe43 100644
+--- a/scripts/packet-interception.sh
++++ b/scripts/packet-interception.sh
+@@ -9,8 +9,12 @@ case $1 in
+     start|boot)
+         ${name} -D /etc/amx/packet-interception/packet-interception.odl
+         ;;
+-    stop)
+-        kill 'cat /var/run/packet-interception.pid'
++    stop|shutdown)
++        if [ -f /var/run/${name}.pid ]; then
++            kill `cat /var/run/${name}.pid`
++        else
++            killall ${name}
++        fi
+         ;;
+     restart)
+         $0 stop
+-- 
+GitLab
+
