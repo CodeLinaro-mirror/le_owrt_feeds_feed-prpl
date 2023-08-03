@@ -1,0 +1,10 @@
+--- a/scripts/ethernet-manager.sh
++++ b/scripts/ethernet-manager.sh
+@@ -5,7 +5,6 @@
+ 
+ case $1 in
+     start|boot)
+-        source /etc/environment
+         ${name} -D
+         ;;
+     stop|shutdown)
