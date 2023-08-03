@@ -1,0 +1,11 @@
+--- a/scripts/ssh-server.sh	2023-07-20 18:22:26.000000000 +0500
++++ b/scripts/ssh-server.sh	2023-08-03 19:52:03.350150148 +0500
+@@ -6,7 +6,7 @@
+         if [ ! -d /etc/config/ssh_server ]; then
+             mkdir -p /etc/config/ssh_server/odl
+         fi
+-        $(. /etc/init.d/dropbear && hk_generate_as_needed)
++        $(extra_command() true;. /etc/init.d/dropbear && hk_generate_as_needed)
+         ssh_server -D /etc/amx/ssh_server/ssh_server.odl
+         ;;
+     stop|shutdown)
