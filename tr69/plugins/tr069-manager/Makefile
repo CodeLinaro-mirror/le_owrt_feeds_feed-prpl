@@ -1,13 +1,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=tr069-manager
-PKG_VERSION:=v1.21.2
+PKG_VERSION:=v1.26.2
 SHORT_DESCRIPTION:=TR069 Manager
 
-PKG_SOURCE:=tr069-manager-v1.21.2.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr069-manager/-/archive/v1.21.2
-PKG_HASH:=638abd46c4fc631a76857daedff4e74424a80c335fe37dc06375a09c65ed95a8
-PKG_BUILD_DIR:=$(BUILD_DIR)/tr069-manager-v1.21.2
+PKG_SOURCE:=tr069-manager-v1.26.2.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr069-manager/-/archive/v1.26.2
+PKG_HASH:=skip
+PKG_BUILD_DIR:=$(BUILD_DIR)/tr069-manager-v1.26.2
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE
@@ -45,6 +45,7 @@ define Package/$(PKG_NAME)
   DEPENDS += +libcares
   DEPENDS += +libnetmodel
   DEPENDS += +libfiletransfer
+  DEPENDS += +libdhcpoptions
   MENU:=1
 endef
 
