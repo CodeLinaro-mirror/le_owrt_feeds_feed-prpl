@@ -47,30 +47,17 @@ define Package/prplmesh
 		+uci \
 		+ubus \
 		+ubox \
-		+ebtables
-#	intel_mips and intel_x86 specific dependencies:
-	DEPENDS+= \
-		+TARGET_intel_mips:dwpal_6x-uci \
-		+TARGET_intel_mips:iwlwav-hostap-uci \
-		+TARGET_intel_mips:libsafec3 \
-		+TARGET_intel_mips:bridge-ugw \
-		+TARGET_intel_x86:dwpal_6x-uci-osp \
-		+TARGET_intel_x86:iwlwav-hostap-ng-uci \
-		+TARGET_intel_x86:libsafec3 \
-		+TARGET_intel_x86:bridge
-#	non-intel_x86 neither non-intel_mips neither broadcom dependencies:
-	DEPENDS+= \
-		+!(TARGET_intel_x86||TARGET_intel_mips||TARGET_brcmbca):hostapd-openssl \
-		+!(TARGET_intel_x86||TARGET_intel_mips||TARGET_brcmbca):wpa-supplicant-openssl
-	DEPENDS+= \
-		+PRPLMESH_ENABLE_AMBIORIX_UBUS_BACKEND:libamxb \
-		+PRPLMESH_ENABLE_AMBIORIX_UBUS_BACKEND:libamxc \
-		+PRPLMESH_ENABLE_AMBIORIX_UBUS_BACKEND:libamxd \
-		+PRPLMESH_ENABLE_AMBIORIX_UBUS_BACKEND:libamxo \
-		+PRPLMESH_ENABLE_AMBIORIX_UBUS_BACKEND:libamxp \
-		+PRPLMESH_ENABLE_AMBIORIX_UBUS_BACKEND:mod-amxb-ubus
-#	pwhm dependency:
-	DEPENDS+= +USE_PRPLMESH_WHM:pwhm
+		+ebtables \
+		+getopt 
+ifeq ($(CONFIG_TARGET_intel_mips),y)
+	DEPENDS+= +dwpal_6x-uci +iwlwav-hostap-uci +libsafec3 +bridge-ugw
+else ifeq ($(CONFIG_TARGET_brcmbca),y)
+else
+	DEPENDS+= +hostapd +wpa-supplicant
+endif
+ifeq ($(CONFIG_PACKAGE_libamxrt),y)
+	DEPENDS+= +mod-amxb-ubus +libamxrt +mod-pcm-svc +pcm-manager
+endif
 endef
 
 define Package/prplmesh-unit-tests
@@ -94,17 +81,15 @@ ifeq ($(wildcard $(PKG_BUILD_DIR)/.source_dir),)
 	CMAKE_OPTIONS += -DPRPLMESH_REVISION=$(PKG_REV)
 endif
 
-CMAKE_OPTIONS+=-DPython3_EXECUTABLE=$(STAGING_DIR_HOST)/bin/python3
-$(eval $(call TestHostCommand,python3-yaml, \
-	Please install the Python3 YAML module, \
-	$(STAGING_DIR_HOST)/bin/python3 -c 'import yaml'))
+ifeq ($(CONFIG_prplmesh-unit-tests),y)
+	CMAKE_OPTIONS += -DBUILD_TESTS=ON
+endif
 
-CONTROLLER_ROOT_DM:=$(CONFIG_PRPL_CONTROLLER_ROOT_PATH)
-
-ifeq ($(CONFIG_PRPLMESH_ENABLE_AMBIORIX_UBUS_BACKEND),y)
+ifeq ($(CONFIG_PACKAGE_libamxrt),y)
 	CMAKE_OPTIONS += -DENABLE_NBAPI=ON
-	CMAKE_OPTIONS += -DCONTROLLER_ROOT_DM="$(CONTROLLER_ROOT_DM)"
-	CMAKE_OPTIONS += -DUBUS_SOCK="-DAMBIORIX_BACKEND_PATH=\\\"/usr/bin/mods/amxb/mod-amxb-ubus.so\\\" -DAMBIORIX_BUS_URI=\\\"ubus:/var/run/ubus/ubus.sock\\\""
+	CMAKE_OPTIONS += -DCONTROLLER_ROOT_DM="$(CONFIG_PRPL_CONTROLLER_ROOT_PATH)"
+ifeq ($(CONFIG_PACKAGE_mod-amxb-ubus),y)
+	CMAKE_OPTIONS += -DUBUS_SOCK="-DAMBIORIX_BACKEND_PATH=\\\"/usr/bin/mods/amxb/mod-amxb-ubus.so\\\" -DAMBIORIX_BUS_URI=\\\"ubus:/var/run/ubus.sock\\\""
 ifeq ($(CONFIG_USE_PRPLMESH_WHM),y)
 	CMAKE_OPTIONS += -DUSE_PRPLMESH_WHM=ON
 	CMAKE_OPTIONS += -DWBAPI_SOCK="-DAMBIORIX_WBAPI_BACKEND_PATH=\\\"/usr/bin/mods/amxb/mod-amxb-ubus.so\\\" -DAMBIORIX_WBAPI_BUS_URI=\\\"ubus:/var/run/ubus/ubus.sock\\\""
@@ -143,7 +128,7 @@ define Package/prplmesh/install
 	$(INSTALL_DIR) $(1)/usr/lib
 	$(INSTALL_BIN) ./files/etc/init.d/* $(1)/etc/init.d/
 	$(INSTALL_BIN) ./files/etc/uci-defaults/* $(1)/etc/uci-defaults/
-	$(SED) '/CONFIG_CONTROLLER_ROOT_DM=/ c\CONFIG_CONTROLLER_ROOT_DM=$(CONTROLLER_ROOT_DM)' $(1)/etc/init.d/prplmesh
+	$(SED) '/CONFIG_CONTROLLER_ROOT_DM=/ c\CONFIG_CONTROLLER_ROOT_DM=$(CONFIG_PRPL_CONTROLLER_ROOT_PATH)' $(1)/etc/init.d/prplmesh
 	$(CP) $(PKG_INSTALL_DIR)/opt/prplmesh/bin $(1)/opt/prplmesh/
 	$(CP) $(PKG_INSTALL_DIR)/opt/prplmesh/scripts $(1)/opt/prplmesh/
 	$(CP) $(PKG_INSTALL_DIR)/opt/prplmesh/lib/*.so* $(1)/usr/lib/
