@@ -58,12 +58,10 @@ define Package/prplmesh
 		+!(TARGET_intel_mips||TARGET_brcmbca):hostapd-utils \
 		+!(TARGET_intel_mips||TARGET_brcmbca):wpa-supplicant-openssl
 #	The ambiorix library is optional, select it if libamxb is selected:
-	DEPENDS+= +PACKAGE_libamxb:libamxb \
-		+PACKAGE_libamxb:libamxc \
-		+PACKAGE_libamxb:libamxd \
-		+PACKAGE_libamxb:libamxo \
-		+PACKAGE_libamxb:libamxp \
-		+PACKAGE_libamxb:mod-amxb-ubus
+	DEPENDS+= \
+		+PRPLMESH_ENABLE_AMBIORIX_UBUS_BACKEND:libamxb \
+		+PRPLMESH_ENABLE_AMBIORIX_UBUS_BACKEND:libamxrt \
+		+PRPLMESH_ENABLE_AMBIORIX_UBUS_BACKEND:mod-amxb-ubus
 #	pwhm dependency:
 	DEPENDS+= +USE_PRPLMESH_WHM:pwhm
 endef
