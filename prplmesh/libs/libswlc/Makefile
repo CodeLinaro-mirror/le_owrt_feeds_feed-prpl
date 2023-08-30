@@ -1,13 +1,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=libswlc
-PKG_VERSION:=v4.3.0
+PKG_VERSION:=v5.7.2
 SHORT_DESCRIPTION:=Shared Wifi Library
 
-PKG_SOURCE:=libswlc-v4.3.0.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/prplmesh/pwhm/libraries/libswlc/-/archive/v4.3.0
-PKG_HASH:=4c55673531c579f86d94a5806e0c51132cb59fa968cdef337d4a9c39bdbad6f7
-PKG_BUILD_DIR:=$(BUILD_DIR)/libswlc-v4.3.0
+PKG_SOURCE:=libswlc-v5.7.2.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/prplmesh/pwhm/libraries/libswlc/-/archive/v5.7.2
+PKG_HASH:=411fc89c822139801b208f34080ea48fe60a98678010157d138118a0574f658b
+PKG_BUILD_DIR:=$(BUILD_DIR)/libswlc-v5.7.2
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE
@@ -49,10 +49,10 @@ define Build/InstallDev
 endef
 
 define Package/$(PKG_NAME)/install
+	$(CP) $(PKG_INSTALL_DIR)/* $(1)/
 	if [ -d ./files ]; then \
 		$(CP) ./files/* $(1)/; \
 	fi
-	$(CP) $(PKG_INSTALL_DIR)/* $(1)/
 endef
 
 $(eval $(call BuildPackage,$(PKG_NAME)))
