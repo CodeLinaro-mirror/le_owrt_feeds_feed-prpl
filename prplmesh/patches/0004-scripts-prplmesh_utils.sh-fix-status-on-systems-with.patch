@@ -1,0 +1,45 @@
+From d28093729333e8f9001c97db17b6a4b3d96f477a Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Petr=20=C5=A0tetiar?= <ynezz@true.cz>
+Date: Thu, 31 Aug 2023 13:09:42 +0000
+Subject: [PATCH] scripts: prplmesh_utils.sh: fix status on systems with third
+ 6E interface
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+ [ This is just a quick hack and needs to be reworked properly ]
+
+prplmesh status command currently expects 2 radios (2.4G and 5G), but
+we've boards with third 6G radios, so we need to adjust script
+expectations accordingly.
+
+Signed-off-by: Petr Štetiar <ynezz@true.cz>
+---
+ common/beerocks/scripts/prplmesh_utils.sh.in | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/common/beerocks/scripts/prplmesh_utils.sh.in b/common/beerocks/scripts/prplmesh_utils.sh.in
+index 2b1c85d55f7c..8b6aadc382be 100755
+--- a/common/beerocks/scripts/prplmesh_utils.sh.in
++++ b/common/beerocks/scripts/prplmesh_utils.sh.in
+@@ -308,8 +308,9 @@ status_function() {
+             # > OK Main radio agent operational
+             # > OK wlan0 radio agent operational
+             # > OK wlan2 radio agent operational
++            # > OK wlan4 radio agent operational
+             OK_Count=$(echo "$OUTPUT" | grep -c -e "OK.*operational")
+-            if [ "$OK_Count" -eq 3 ]; then
++            if [ "$OK_Count" -eq 4 ]; then
+                 success "operational test success!"
+                 OUTPUT=$(echo "$OUTPUT" | grep -E '(FAIL|OK).*?operational')
+                 success "$OUTPUT"
+@@ -324,6 +325,9 @@ status_function() {
+                 if [ "$(echo "$OUTPUT" | grep -c -e " @BEEROCKS_WLAN2_IFACE@ .*operational")" -eq 0 ]; then
+                     err "FAIL @BEEROCKS_WLAN2_IFACE@ radio agent operational"
+                 fi
++                if [ "$(echo "$OUTPUT" | grep -c -e " @BEEROCKS_WLAN3_IFACE@ .*operational")" -eq 0 ]; then
++                    err "FAIL @BEEROCKS_WLAN3_IFACE@ radio agent operational"
++                fi
+                 exit 1
+             fi
+         else
