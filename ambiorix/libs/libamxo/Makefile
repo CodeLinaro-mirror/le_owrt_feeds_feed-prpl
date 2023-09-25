@@ -1,13 +1,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=libamxo
-PKG_VERSION:=v4.0.3
+PKG_VERSION:=v4.0.9
 SHORT_DESCRIPTION:=Ambiorix Object Definition Language library
 
-PKG_SOURCE:=libamxo-v4.0.3.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/ambiorix/libraries/libamxo/-/archive/v4.0.3
-PKG_HASH:=aa929b44b4def9f9866f898ea3dca932bdd44e8d52e0b1507bdf11e362326ae8
-PKG_BUILD_DIR:=$(BUILD_DIR)/libamxo-v4.0.3
+PKG_SOURCE:=libamxo-v4.0.9.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/ambiorix/libraries/libamxo/-/archive/v4.0.9
+PKG_HASH:=39fa59abb85a23bd5f774d399cadb3613cea847e8d44c0a8393fdce3c27d7645
+PKG_BUILD_DIR:=$(BUILD_DIR)/libamxo-v4.0.9
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE

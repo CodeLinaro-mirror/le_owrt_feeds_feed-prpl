@@ -1,13 +1,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=libamxc
-PKG_VERSION:=v1.8.11
+PKG_VERSION:=v1.8.13
 SHORT_DESCRIPTION:=Libamxc is a library containing data containers, implemented in ansi C (C99)
 
-PKG_SOURCE:=libamxc-v1.8.11.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/ambiorix/libraries/libamxc/-/archive/v1.8.11
-PKG_HASH:=3217d66c58060b15bfa42e3033f5824915e1bf8ef7d28611a5d431e37931a5f4
-PKG_BUILD_DIR:=$(BUILD_DIR)/libamxc-v1.8.11
+PKG_SOURCE:=libamxc-v1.8.13.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/ambiorix/libraries/libamxc/-/archive/v1.8.13
+PKG_HASH:=af5bbd9f4d5b5b8b25f697e328b8d28bb4f7334d074b5980c162644075546288
+PKG_BUILD_DIR:=$(BUILD_DIR)/libamxc-v1.8.13
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE

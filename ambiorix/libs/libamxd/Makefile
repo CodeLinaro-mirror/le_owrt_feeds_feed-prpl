@@ -1,13 +1,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=libamxd
-PKG_VERSION:=v6.0.2
+PKG_VERSION:=v6.0.8
 SHORT_DESCRIPTION:=Data model C-API
 
-PKG_SOURCE:=libamxd-v6.0.2.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/ambiorix/libraries/libamxd/-/archive/v6.0.2
-PKG_HASH:=8140639940a5da0039530ac43f5d6b262ede9510daeb615c6f88019ec0edeeed
-PKG_BUILD_DIR:=$(BUILD_DIR)/libamxd-v6.0.2
+PKG_SOURCE:=libamxd-v6.0.8.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/ambiorix/libraries/libamxd/-/archive/v6.0.8
+PKG_HASH:=249a599407ddac27d8942e245dafbaff285dac07bc423a478f4741b5c372e160
+PKG_BUILD_DIR:=$(BUILD_DIR)/libamxd-v6.0.8
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE
