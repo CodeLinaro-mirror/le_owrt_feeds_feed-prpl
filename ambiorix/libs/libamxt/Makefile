@@ -1,13 +1,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=libamxt
-PKG_VERSION:=v0.2.12
+PKG_VERSION:=v0.2.17
 SHORT_DESCRIPTION:=Common patterns implementation
 
-PKG_SOURCE:=libamxt-v0.2.12.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/ambiorix/libraries/libamxt/-/archive/v0.2.12
-PKG_HASH:=5e5244ed6bc0fb8224aa77db3678a9bdb20c1b44288f789f1d23deecb8a733be
-PKG_BUILD_DIR:=$(BUILD_DIR)/libamxt-v0.2.12
+PKG_SOURCE:=libamxt-v0.2.17.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/ambiorix/libraries/libamxt/-/archive/v0.2.17
+PKG_HASH:=0eed101fcb3da825fac354f2a39d08252f54ecb22b9bef98aad7c9a61e724204
+PKG_BUILD_DIR:=$(BUILD_DIR)/libamxt-v0.2.17
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE
