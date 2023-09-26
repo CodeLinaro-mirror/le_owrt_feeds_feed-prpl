@@ -1,13 +1,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=libamxrt
-PKG_VERSION:=v0.2.16
+PKG_VERSION:=v0.2.17
 SHORT_DESCRIPTION:=Ambiorix Run Time.
 
-PKG_SOURCE:=libamxrt-v0.2.16.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/ambiorix/libraries/libamxrt/-/archive/v0.2.16
-PKG_HASH:=8b42e0c76a4cd246b720f808552beea37d38d5d733b9f915a62bf714cb916c74
-PKG_BUILD_DIR:=$(BUILD_DIR)/libamxrt-v0.2.16
+PKG_SOURCE:=libamxrt-v0.2.17.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/ambiorix/libraries/libamxrt/-/archive/v0.2.17
+PKG_HASH:=0eed101fcb3da825fac354f2a39d08252f54ecb22b9bef98aad7c9a61e724204
+PKG_BUILD_DIR:=$(BUILD_DIR)/libamxrt-v0.2.17
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE

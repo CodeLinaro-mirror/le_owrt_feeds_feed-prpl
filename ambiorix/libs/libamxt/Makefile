@@ -6,7 +6,7 @@ SHORT_DESCRIPTION:=Common patterns implementation
 
 PKG_SOURCE:=libamxt-v0.2.17.tar.gz
 PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/ambiorix/libraries/libamxt/-/archive/v0.2.17
-PKG_HASH:=0eed101fcb3da825fac354f2a39d08252f54ecb22b9bef98aad7c9a61e724204
+PKG_HASH:=8f45793f4b36a5f7745bb364129ec8816e46dede1bf13dcae93b373b67c06f68
 PKG_BUILD_DIR:=$(BUILD_DIR)/libamxt-v0.2.17
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
