@@ -1,13 +1,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=libimtp
-PKG_VERSION:=v1.6.0
+PKG_VERSION:=v2.0.1
 SHORT_DESCRIPTION:=libimtp is a library which provides functionality to set up a connection between two internal USP endpoints using a unix domain socket
 
-PKG_SOURCE:=libimtp-v1.6.0.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/soft.at.home/usp/libraries/libimtp/-/archive/v1.6.0
-PKG_HASH:=abcce3d57f5b7a3b5c760198ed6b4363d0346a7052afe8a6e020676145ad5a22
-PKG_BUILD_DIR:=$(BUILD_DIR)/libimtp-v1.6.0
+PKG_SOURCE:=libimtp-v2.0.1.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/soft.at.home/usp/libraries/libimtp/-/archive/v2.0.1
+PKG_HASH:=8f89a67d8c49b64efa6d78309243d9771ff2aaed29ec258d3a0df2f92c840ba9
+PKG_BUILD_DIR:=$(BUILD_DIR)/libimtp-v2.0.1
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE
