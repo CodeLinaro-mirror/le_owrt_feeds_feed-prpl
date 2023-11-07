@@ -12,21 +12,20 @@ diff --git a/scripts/Plugin/wld_gen.sh b/scripts/Plugin/wld_gen.sh
 index 87eeccf..b98594f 100644
 --- a/scripts/Plugin/wld_gen.sh
 +++ b/scripts/Plugin/wld_gen.sh
-@@ -1,4 +1,6 @@
+@@ -1,4 +1,5 @@
  #!/bin/sh
 +. /lib/functions/system.sh
-+
  [ -f /etc/environment ] && source /etc/environment
  ulimit -c ${ULIMIT_CONFIGURATION:-0}
- 
-@@ -26,7 +28,7 @@ get_base_wan_address()
+ name="wld"
+@@ -26,7 +27,7 @@ get_base_wan_address()
              return
          fi
      fi
 -    export WAN_ADDR=$(cat /sys/class/net/br-lan/address 2> /dev/null)
 +    export WAN_ADDR=$(macaddr_add $(cat /sys/class/net/br-lan/address) +1)
  }
- 
+
  kill_process()
 -- 
 2.25.1
