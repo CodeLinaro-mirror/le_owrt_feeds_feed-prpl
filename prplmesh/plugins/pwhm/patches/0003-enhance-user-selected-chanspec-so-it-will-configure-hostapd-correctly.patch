@@ -1,0 +1,72 @@
+From 62e91d638611c9665667bd5c7ac4cdafc9c5f59c Mon Sep 17 00:00:00 2001
+From: nchernikov <nchernikov@maxlinear.com>
+Date: Sat, 21 Oct 2023 20:28:27 +0300
+Subject: [PATCH] Configure ht and vht capabs from tgtChanspec BW instead of
+ running BW
+
+---
+ src/nl80211/wld_hostapd_cfgFile.c | 6 +++---
+ src/wld_radio.c                   | 6 +++---
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/src/nl80211/wld_hostapd_cfgFile.c b/src/nl80211/wld_hostapd_cfgFile.c
+index fc0aa1d..e0c8cd8 100644
+--- a/src/nl80211/wld_hostapd_cfgFile.c
++++ b/src/nl80211/wld_hostapd_cfgFile.c
+@@ -156,7 +156,7 @@ void wld_hostapd_cfgFile_setRadioConfig(T_Radio* pRad, swl_mapChar_t* radConfigM
+     if(wld_rad_checkEnabledRadStd(pRad, SWL_RADSTD_N)) {
+         swl_mapChar_add(radConfigMap, "ieee80211n", "1");
+         char htCaps[256] = {0};
+-        if(wld_rad_hasChannelWidthCovered(pRad, SWL_BW_40MHZ)) {
++        if(wld_rad_hasTgtChannelWidthCovered(pRad, SWL_BW_40MHZ)) {
+             wld_channel_extensionPos_e extChanPos = wld_rad_getExtensionChannel(pRad);
+             if(extChanPos == WLD_CHANNEL_EXTENTION_POS_ABOVE) {
+                 swl_str_cat(htCaps, sizeof(htCaps), "[HT40+]");
+@@ -190,10 +190,10 @@ void wld_hostapd_cfgFile_setRadioConfig(T_Radio* pRad, swl_mapChar_t* radConfigM
+             swl_mapCharFmt_addValInt32(radConfigMap, "vht_oper_centr_freq_seg0_idx", centerChan);
+         }
+         char vhtCaps[256] = {0};
+-        if(wld_rad_hasChannelWidthCovered(pRad, SWL_BW_160MHZ)) {
++        if(wld_rad_hasTgtChannelWidthCovered(pRad, SWL_BW_160MHZ)) {
+             swl_str_cat(vhtCaps, sizeof(vhtCaps), "[VHT160]");
+         }
+-        if(wld_rad_hasChannelWidthCovered(pRad, SWL_BW_80MHZ) && s_checkSGI(pRad, SWL_SGI_400)) {
++        if(wld_rad_hasTgtChannelWidthCovered(pRad, SWL_BW_80MHZ) && s_checkSGI(pRad, SWL_SGI_400)) {
+             swl_str_cat(vhtCaps, sizeof(vhtCaps), "[SHORT-GI-80]");
+         }
+         if(implicitBf) {
+diff --git a/src/wld_radio.c b/src/wld_radio.c
+index 159edda..bc54fc2 100644
+--- a/src/wld_radio.c
++++ b/src/wld_radio.c
+@@ -3062,13 +3062,13 @@ bool wld_rad_hasChannel(T_Radio* pRad, int chan) {
+     return FALSE;
+ }
+ 
+-bool wld_rad_hasChannelWidthCovered(T_Radio* pRad, swl_bandwidth_e chW) {
++bool wld_rad_hasTgtChannelWidthCovered(T_Radio* pRad, swl_bandwidth_e chW) {
+     ASSERTS_NOT_NULL(pRad, false, ME, "NULL");
+-    return (swl_chanspec_bwToInt(pRad->runningChannelBandwidth) >= swl_chanspec_bwToInt(chW));
++    return (swl_chanspec_bwToInt(pRad->targetChanspec.chanspec.bandwidth) >= swl_chanspec_bwToInt(chW));
+ }
+ 
+ wld_channel_extensionPos_e wld_rad_getExtensionChannel(T_Radio* pRad) {
+-    ASSERTI_TRUE(wld_rad_hasChannelWidthCovered(pRad, SWL_BW_40MHZ), WLD_CHANNEL_EXTENTION_POS_NONE, ME, "not supported");
++    ASSERTI_TRUE(wld_rad_hasTgtChannelWidthCovered(pRad, SWL_BW_40MHZ), WLD_CHANNEL_EXTENTION_POS_NONE, ME, "not supported");
+     if(pRad->operatingFrequencyBand != SWL_FREQ_BAND_EXT_2_4GHZ) {
+         if((pRad->channel / 4) % 2) {
+             return WLD_CHANNEL_EXTENTION_POS_ABOVE;
+-- 
+GitLab
+
+--- a/include/wld/wld_radio.h
++++ b/include/wld/wld_radio.h
+@@ -170,7 +170,7 @@ bool wld_rad_hasWeatherChannels(T_Radio* pRad);
+ bool wld_rad_hasChannel(T_Radio* pRad, int chan);
+ void do_updateOperatingChannelBandwidth5GHz(T_Radio* pRad);
+ void wld_rad_updateChannelsInUse(T_Radio* pRad);
+-bool wld_rad_hasChannelWidthCovered(T_Radio* pRad, swl_bandwidth_e chW);
++bool wld_rad_hasTgtChannelWidthCovered(T_Radio* pRad, swl_bandwidth_e chW);
+ wld_channel_extensionPos_e wld_rad_getExtensionChannel(T_Radio* pRad);
+ 
+ bool wld_rad_hasEnabledEp(T_Radio* pRad);
