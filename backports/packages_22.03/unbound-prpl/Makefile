@@ -7,15 +7,14 @@
 
 include $(TOPDIR)/rules.mk
 
-PKG_NAME:=unbound
+PKG_NAME:=unbound-prpl
 PKG_RELEASE:=$(AUTORELEASE)
 
-PKG_VERSION:=v0.2.0
-PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/mirrors/unbound/-/archive/$(PKG_VERSION)
-PKG_HASH:=4d259f96c4667215e3ce27b1e628cc04d4895c944d31abd5336db462ebf5beff
-PKG_BUILD_DIR:=$(BUILD_DIR)/$(PKG_NAME)-$(PKG_VERSION)
-
+PKG_VERSION:=v0.2.2
+PKG_SOURCE:=unbound-$(PKG_VERSION).tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/soft.at.home/forks/unbound/-/archive/$(PKG_VERSION)
+PKG_HASH:=689848982bcac6a2a09929b957d11ca983a241d58d5f1d844cc009fa653f6150
+PKG_BUILD_DIR:=$(BUILD_DIR)/unbound-$(PKG_VERSION)
 
 PKG_MAINTAINER:=Eric Luehrsen <ericluehrsen@gmail.com>
 PKG_LICENSE:=BSD-3-Clause
@@ -39,13 +38,13 @@ include $(INCLUDE_DIR)/package.mk
 
 define Package/unbound-prpl/Default
   SECTION:=net
-  CATEGORY:=prpl Foundation
-  SUBMENU:=Upstream Backports/Forks
+  CATEGORY:=Network
+  SUBMENU:=IP Addresses and Names
   USERID:=unbound:unbound
   TITLE:=Recursive DNS Server
   URL:=https://nlnetlabs.nl/projects/unbound/about
   DEPENDS:=+ca-bundle +libopenssl +@OPENSSL_WITH_EC +libexpat \
-  			+libamxb +libamxc +libamxd +libamxo +libamxp
+                       +libamxb +libamxc +libamxd +libamxo +libamxp
 endef
 
 define Package/unbound-daemon-prpl
@@ -65,8 +64,8 @@ endef
 define Package/libunbound-prpl
   $(call Package/unbound-prpl/Default)
   SECTION:=libs
-  CATEGORY:=prpl Foundation
-  SUBMENU:=Upstream Backports/Forks
+  CATEGORY:=Libraries
+  SUBMENU:=Networking
   TITLE+= (library)
   CONFLICTS:=libunbound
   DEPENDS+=+PACKAGE_libunbound_dnscrypt:libsodium \
