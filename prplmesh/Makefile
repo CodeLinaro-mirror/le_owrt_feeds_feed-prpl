@@ -112,7 +112,7 @@ endif
 ifeq ($(CONFIG_USE_PRPLMESH_WHM),y)
 	CMAKE_OPTIONS += -DUSE_PRPLMESH_WHM=ON
 ifeq ($(CONFIG_PACKAGE_mod-amxb-usp),y)
-	WBAPI_SOCK += -DAMBIORIX_USP_BACKEND_PATH=\\\"/usr/bin/mods/amxb/mod-amxb-usp.so\\\" -DAMBIORIX_PWHM_USP_BACKEND_URI=\\\"usp:/var/run/pwhm_usp.sock\\\"
+	WBAPI_SOCK += -DAMBIORIX_USP_BACKEND_PATH=\\\"/usr/bin/mods/usp/mod-amxb-usp.so\\\" -DAMBIORIX_PWHM_USP_BACKEND_URI=\\\"usp:/var/run/pwhm_usp.sock\\\"
 endif
 endif
 	CMAKE_OPTIONS += -DWBAPI_SOCK="$(WBAPI_SOCK)"
