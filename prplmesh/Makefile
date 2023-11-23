@@ -100,7 +100,7 @@ ifeq ($(CONFIG_PACKAGE_mod-amxb-ubus),y)
 	WBAPI_SOCK := -DAMBIORIX_WBAPI_BACKEND_PATH=\\\"/usr/bin/mods/amxb/mod-amxb-ubus.so\\\" -DAMBIORIX_WBAPI_BUS_URI=\\\"ubus:/var/run/ubus/ubus.sock\\\"
 ifeq ($(CONFIG_USE_PRPLMESH_WHM),y)
 	CMAKE_OPTIONS += -DUSE_PRPLMESH_WHM=ON
-	WBAPI_SOCK += -DAMBIORIX_USP_BACKEND_PATH=\\\"/usr/bin/mods/amxb/mod-amxb-usp.so\\\" -DAMBIORIX_PWHM_USP_URI=\\\"usp:/var/run/pwhm_usp.sock\\\"
+	WBAPI_SOCK += -DAMBIORIX_USP_BACKEND_PATH=\\\"/usr/bin/mods/usp/mod-amxb-usp.so\\\" -DAMBIORIX_PWHM_USP_URI=\\\"usp:/var/run/pwhm_usp.sock\\\"
 endif
 	CMAKE_OPTIONS += -DWBAPI_SOCK="$(WBAPI_SOCK)"
 endif
