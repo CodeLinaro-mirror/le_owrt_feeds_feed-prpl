@@ -1,0 +1,29 @@
+From 841fd5cd9294d57cfc3a1703c0a0cdf0ded81744 Mon Sep 17 00:00:00 2001
+From: Johan Jacobs <johan.jacobs_ext@softathome.com>
+Date: Mon, 20 Nov 2023 15:15:54 +0000
+Subject: [PATCH] Issue: NET-5279 [USP] Plugins that use the USP backend need
+ to load it explicitly [other]
+
+---
+ odl/wld.odl.m4 | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/odl/wld.odl.m4 b/odl/wld.odl.m4
+index 90deb270..1b89b142 100644
+--- a/odl/wld.odl.m4
++++ b/odl/wld.odl.m4
+@@ -234,7 +234,10 @@ m4_ifelse(DISABLE_NETMODEL,y,,``
+ 
+     m4_ifelse(ENABLE_USP_SERVER_SOCKET,y,
+     listen = [ 'usp:/var/run/pwhm_usp.sock' ];
+-    )
++    backend-dir = [
++        "/usr/bin/mods/amxb/"`,'
++        "/usr/bin/mods/usp/"
++    ];)
+ m4_ifelse(DISABLE_PERSIST,y,,``
+     //persistent storage
+     pcm_svc_config = {
+-- 
+2.25.1
+
