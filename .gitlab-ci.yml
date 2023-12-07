@@ -169,6 +169,7 @@ generate:
       tr069-manager
       tr181-bridging
       tr181-button
+      tr181-captiveportal
       tr181-device
       tr181-dhcpv4client
       tr181-dhcpv6client
