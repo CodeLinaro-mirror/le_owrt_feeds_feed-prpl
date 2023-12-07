@@ -187,6 +187,7 @@ generate:
       tr181-qos
       tr181-routeradvertisement
       tr181-security
+      tr181-syslog
       tr181-upnp
       tr181-usermanagement
       tr181-xpon
