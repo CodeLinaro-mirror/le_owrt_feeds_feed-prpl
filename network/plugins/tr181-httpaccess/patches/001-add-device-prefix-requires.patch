@@ -1,0 +1,12 @@
+--- a/odl/tr181-httpaccess.odl
++++ b/odl/tr181-httpaccess.odl
+@@ -45,8 +45,8 @@
+ 
+ }
+    
+-requires "Firewall.";
+-requires "Users.Role.";
++requires "Device.Firewall.Service.";
++requires "Device.Users.Role.";
+ 
+ include "tr181-httpaccess_target.odl";
