@@ -1,13 +1,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=prplmesh
-PKG_VERSION:=4.1.0
+PKG_VERSION:=4.2.1
 PKG_RELEASE:=1
 PKG_REV:=$(PKG_VERSION)
 
 PKG_SOURCE:=prplMesh-$(PKG_REV).tar.gz
 PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/prplmesh/prplMesh/-/archive/$(PKG_REV)
-PKG_HASH:=670927d891f8c8dab634c1741eb2a7fe88f77f5b9426eb0ad811bbadb5fb2348
+PKG_HASH:=3e9d6b95c9159b0c62425710a7090ed3c5e88bf39d20ce86e2591b6c6323e470
 PKG_BUILD_DIR:=$(BUILD_DIR)/prplMesh-$(PKG_REV)
 
 PKG_BUILD_PARALLEL:=1
