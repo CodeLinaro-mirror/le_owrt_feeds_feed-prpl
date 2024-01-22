@@ -45,6 +45,8 @@ define Package/$(PKG_NAME)
   MENU:=1
 endef
 
+TARGET_CFLAGS += -Wno-error=deprecated-declarations
+
 define Package/$(PKG_NAME)/description
 	Upgrade Persistent Configuration Manager
 endef
