@@ -23,7 +23,7 @@ stages:
     - cd $CI_SDK_TOPDIR
     - mkdir logs
 
-    - sed -i -E 's;git.openwrt.org/(feed|project);github.com/openwrt;' feeds.conf.default
+    - sed -i -E 's;git.openwrt.org/(feed|project|openwrt);github.com/openwrt;' feeds.conf.default
     - echo "src-include defaults feeds.conf.default" > feeds.conf
     - echo "src-link ci $CI_PROJECT_DIR" >> feeds.conf
 
