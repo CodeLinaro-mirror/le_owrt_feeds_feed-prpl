@@ -34,7 +34,10 @@ generate:
   extends: .generate
   variables:
     CI_SDK_TARGETS: |
-      x86-64
+      arm-cortex-a7-openwrt-23.05
+      aarch64-generic-openwrt-23.05
+      riscv64-riscv64-openwrt-23.05
+      x86-64-openwrt-23.05
 
 .generate:
   extends: .generate SDK package build jobs
@@ -212,6 +215,8 @@ generate:
         {% for package in env['CI_SDK_BUILD_PACKAGES'].rstrip().split("\n") %}
       build {{ package | trim }} with {{ sdk | trim }} SDK:
         extends: .build feed with {{ sdk | trim }} SDK
+        rules:
+          - when: manual
         variables:
           CI_SDK_BUILD_PACKAGES: {{ package | trim }}
           CI_SDK_BUILD_CONFIG_EXTRA: +PACKAGE_{{ package | trim }}
@@ -255,32 +260,35 @@ build full:
         job: generate full
     strategy: depend
 
-.build prplmesh with SDK:
+.build prplmesh with OpenWrt SDK:
   rules:
-    - !reference [.expensive_job_rules, rules]
+    - when: manual
   tags:
     - firmware-builder
-  extends: .build feed with SDK
+  extends: .build feed with OpenWrt SDK
   variables:
+    CI_SDK_TOPDIR: /builder
     CI_SDK_BUILD_PACKAGES: prplmesh
     CI_SDK_INSTALL_FEEDS: base packages
     CI_SDK_BUILD_CONFIG: >
       +BUILD_LOG -AUTOREMOVE -ALL -ALL_NONSHARED -ALL_KMODS -SIGNED_PACKAGES +PACKAGE_wpad-basic +PACKAGE_kmod-mac80211-hwsim +USE_PRPLMESH_WHM +PACKAGE_pwhm +PACKAGE_prplmesh +PACKAGE_prplmesh-unit-tests
 
-build prplmesh with ipq807x-generic SDK:
-  extends: .build prplmesh with SDK
+build prplmesh with cortex-a7 OpenWrt-23.05 SDK:
+  extends: .build prplmesh with OpenWrt SDK
   variables:
-    CI_SDK_IMAGE: registry.gitlab.com/prpl-foundation/prplos/prplos/$CI_DESIGNATED_BRANCH/sdk-ipq807x-generic:latest
+    CI_SDK_IMAGE: ghcr.io/openwrt/sdk:arm_cortex-a7-openwrt-23.05
 
-build prplmesh with mvebu-cortexa9 SDK:
-  extends: .build prplmesh with SDK
+build prplmesh with aarch64 OpenWrt-23.05 SDK:
+  extends: .build prplmesh with OpenWrt SDK
   variables:
-    CI_SDK_IMAGE: registry.gitlab.com/prpl-foundation/prplos/prplos/$CI_DESIGNATED_BRANCH/sdk-mvebu-cortexa9:latest
+    CI_SDK_IMAGE: ghcr.io/openwrt/sdk:aarch64_generic-openwrt-23.05
 
-build prplmesh with x86-64 SDK:
-  rules:
-    - !reference [generate, rules]
-    - !reference [.expensive_job_rules, rules]
-  extends: .build prplmesh with SDK
+build prplmesh with riscv64 OpenWrt-23.05 SDK:
+  extends: .build prplmesh with OpenWrt SDK
   variables:
-    CI_SDK_IMAGE: registry.gitlab.com/prpl-foundation/prplos/prplos/$CI_DESIGNATED_BRANCH/sdk-x86-64:latest
+    CI_SDK_IMAGE: ghcr.io/openwrt/sdk:riscv64_riscv64-openwrt-23.05
+
+build prplmesh with x86_64 OpenWrt-23.05 SDK:
+  extends: .build prplmesh with OpenWrt SDK
+  variables:
+    CI_SDK_IMAGE: ghcr.io/openwrt/sdk:x86_64-openwrt-23.05

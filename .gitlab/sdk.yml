@@ -156,7 +156,7 @@ stages:
   extends: .build feed with SDK
   variables:
     CI_SDK_BEFORE_COMPILE_COMMAND: sudo apt-get update; sudo apt-get install -y python-yaml python3-yaml
-    CI_SDK_TOPDIR: /home/build/openwrt
+    CI_SDK_TOPDIR: /builder
 
 .build feed with intel_mips-xrx500 SDK:
   extends: .build feed with SDK
@@ -213,3 +213,24 @@ stages:
    extends: .build feed with SDK
    variables:
      CI_SDK_IMAGE: registry.gitlab.com/prpl-foundation/prplos/prplos/prplos-next/sdk-mvebu-cortexa9:latest
+
+
+.build feed with aarch64-generic-openwrt-23.05 SDK:
+  extends: .build feed with OpenWrt SDK
+  variables:
+    CI_SDK_IMAGE: ghcr.io/openwrt/sdk:aarch64_generic-openwrt-23.05
+
+.build feed with arm-cortex-a7-openwrt-23.05 SDK:
+  extends: .build feed with OpenWrt SDK
+  variables:
+    CI_SDK_IMAGE: ghcr.io/openwrt/sdk:arm_cortex-a7-openwrt-23.05
+
+.build feed with x86-64-openwrt-23.05 SDK:
+  extends: .build feed with OpenWrt SDK
+  variables:
+    CI_SDK_IMAGE: ghcr.io/openwrt/sdk:x86_64-openwrt-23.05
+
+.build feed with riscv64-riscv64-openwrt-23.05 SDK:
+  extends: .build feed with OpenWrt SDK
+  variables:
+    CI_SDK_IMAGE: ghcr.io/openwrt/sdk:riscv64_riscv64-openwrt-23.05
