@@ -86,7 +86,7 @@ define Package/prplmesh/config
 	source "$(SOURCE)/Config.in"
 endef
 
-TARGET_CFLAGS += -Wno-error=deprecated-declarations
+TARGET_CFLAGS += -Wno-error=deprecated-declarations -Wno-error=unused-value
 
 CMAKE_OPTIONS+= \
 	-DTARGET_PLATFORM=openwrt \
