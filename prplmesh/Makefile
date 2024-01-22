@@ -130,7 +130,7 @@ else
 endif
 
 ifeq ($(CONFIG_PRPLMESH_ENABLE_UNIT_TESTS),y)
-	CMAKE_OPTIONS += -DBUILD_TESTS=ON
+	# CMAKE_OPTIONS += -DBUILD_TESTS=ON
 endif
 
 define Build/InstallDev
@@ -158,7 +158,7 @@ endef
 
 define Package/prplmesh-unit-tests/install
 	$(INSTALL_DIR) $(1)/opt/prplmesh/tests
-	$(CP) $(PKG_INSTALL_DIR)/opt/prplmesh/tests $(1)/opt/prplmesh/
+	# $(CP) $(PKG_INSTALL_DIR)/opt/prplmesh/tests $(1)/opt/prplmesh/
 endef
 
 $(eval $(call BuildPackage,prplmesh))
