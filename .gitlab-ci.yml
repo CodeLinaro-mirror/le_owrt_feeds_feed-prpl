@@ -272,6 +272,7 @@ build full:
     CI_SDK_INSTALL_FEEDS: base packages
     CI_SDK_BUILD_CONFIG: >
       +BUILD_LOG -AUTOREMOVE -ALL -ALL_NONSHARED -ALL_KMODS -SIGNED_PACKAGES +PACKAGE_wpad-basic +PACKAGE_kmod-mac80211-hwsim +USE_PRPLMESH_WHM +PACKAGE_pwhm +PACKAGE_prplmesh +PACKAGE_prplmesh-unit-tests
+    CI_SDK_BEFORE_COMPILE_COMMAND: python3 -m pip install pyyaml && python3 -c "import yaml"
 
 build prplmesh with cortex-a7 OpenWrt-23.05 SDK:
   extends: .build prplmesh with OpenWrt SDK
