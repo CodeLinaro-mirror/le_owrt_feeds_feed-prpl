@@ -77,7 +77,7 @@ stages:
 
     - >
       for package in $CI_SDK_BUILD_PACKAGES; do
-        make -j ${CI_SDK_BUILD_PARALLEL:-$(nproc)} package/$package/compile
+        make --keep-going -j ${CI_SDK_BUILD_PARALLEL:-$(nproc)} package/$package/compile
       done 2>&1 | tee --append logs/build.log
 
   after_script:
