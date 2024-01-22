@@ -4,7 +4,7 @@ variables:
 
 include:
   - local: .gitlab/check.yml
-  - remote: https://gitlab.com/prpl-foundation/prplOS/prplos/-/raw/prplos/.gitlab/sdk.yml
+  - local: .gitlab/sdk.yml
 
 stages:
   - check
@@ -207,7 +207,7 @@ generate:
           - if: $$CI_PIPELINE_SOURCE == "{{ env['CI_SDK_PIPELINE_SOURCE'] }}"
       {% endif %}
       include:
-        - remote: https://gitlab.com/prpl-foundation/prplos/prplos/-/raw/prplos/.gitlab/sdk.yml
+        - local: .gitlab/sdk.yml
       {% for sdk in env['CI_SDK_TARGETS'].rstrip().split("\n") %}
         {% for package in env['CI_SDK_BUILD_PACKAGES'].rstrip().split("\n") %}
       build {{ package | trim }} with {{ sdk | trim }} SDK:
