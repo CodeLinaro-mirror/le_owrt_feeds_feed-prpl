@@ -215,8 +215,6 @@ generate:
         {% for package in env['CI_SDK_BUILD_PACKAGES'].rstrip().split("\n") %}
       build {{ package | trim }} with {{ sdk | trim }} SDK:
         extends: .build feed with {{ sdk | trim }} SDK
-        rules:
-          - when: manual
         variables:
           CI_SDK_BUILD_PACKAGES: {{ package | trim }}
           CI_SDK_BUILD_CONFIG_EXTRA: +PACKAGE_{{ package | trim }}
