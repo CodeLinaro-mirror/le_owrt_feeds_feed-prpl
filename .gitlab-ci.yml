@@ -106,6 +106,7 @@ generate:
       miniupnpd-prpl
       moca-manager
       mod-amxb-ubus
+      mod-amxb-usp
       mod-autosensing
       mod-ba-cli
       mod-dhcpv4c
