@@ -102,6 +102,7 @@ generate:
       libswlc
       libtr69-engine
       libusp
+      libuspi
       libwebsockets4
       lua-amx
       miniupnpd-prpl
