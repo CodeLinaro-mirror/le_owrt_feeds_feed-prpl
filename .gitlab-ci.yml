@@ -45,6 +45,7 @@ generate:
       libuspprotobuf
       mod-amxb-usp
       libimtp
+      libamxrt
 
 .generate SDK package build jobs:
   stage: generate
