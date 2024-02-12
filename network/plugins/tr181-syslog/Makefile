@@ -1,13 +1,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=tr181-syslog
-PKG_VERSION:=v0.1.5
+PKG_VERSION:=v0.1.8
 SHORT_DESCRIPTION:=TR-181 compatible syslog
 
-PKG_SOURCE:=tr181-syslog-v0.1.5.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-syslog/-/archive/v0.1.5
-PKG_HASH:=f8e031a56b384eca1b4ac658d89c60c9dd9b3adabe0e1d703bf95af8af11380d
-PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-syslog-v0.1.5
+PKG_SOURCE:=tr181-syslog-v0.1.8.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-syslog/-/archive/v0.1.8
+PKG_HASH:=36910121b64bea171cbb072e163597d8e096e4048b315e0643d417d94b7ee5fc
+PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-syslog-v0.1.8
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE
@@ -37,6 +37,7 @@ define Package/$(PKG_NAME)
   DEPENDS += +libamxb
   DEPENDS += +libsahtrace
   DEPENDS += +amxrt
+  DEPENDS += +mod-dmext
   MENU:=1
 endef
 
