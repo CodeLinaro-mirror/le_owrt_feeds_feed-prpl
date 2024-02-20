@@ -56,7 +56,6 @@ Device.STOMP.Connection.1.IncomingHeartbeat "300000"
 Device.STOMP.Connection.1.ServerRetryInitialInterval "60"
 Device.STOMP.Connection.1.ServerRetryIntervalMultiplier "1000"
 Device.STOMP.Connection.1.ServerRetryMaxInterval "30720"
-Internal.Reboot.Cause "LocalFactoryReset"
 
 # For USP service
 Device.UnixDomainSockets.UnixDomainSocket.1.Alias "cpe-1"
