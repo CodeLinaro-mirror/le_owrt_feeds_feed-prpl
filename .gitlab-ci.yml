@@ -196,6 +196,7 @@ generate:
       uriparser
       wan-autosensing
       wan-manager
+      wifi-scheduler
 
 .generate SDK package build jobs:
   stage: generate
