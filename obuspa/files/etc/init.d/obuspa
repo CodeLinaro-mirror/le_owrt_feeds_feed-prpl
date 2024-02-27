@@ -9,7 +9,7 @@ CONFIGURATION=obuspa
 
 RESET_FILE="/etc/config/obuspa_param_reset.txt"
 SQL_DB_FILE="/etc/obuspa.db"
-CERT="/etc/config/ca_cert.pem"
+CERT="/etc/ssl/cert.pem"
 
 register_service()
 {
