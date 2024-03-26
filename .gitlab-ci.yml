@@ -40,6 +40,51 @@ generate:
   extends: .generate SDK package build jobs
   variables:
     CI_SDK_BUILD_PACKAGES: |
+      acl-manager
+      amx-fcgi
+      amxb-inspect
+      amx-cli
+      amx-processmonitor
+      amxo-cg
+      amxrt
+      cthulhu
+      cthulhu-dhcpc
+      cthulhu-lxc
+      cthulhu-networking
+      debug-information
+      deviceinfo-manager
+      dhcpv4-manager
+      dhcpv6s-manager
+      ethernet-manager
+      fcgi
+      gmap-client
+      gmap-mibs-common
+      gmap-mod-ethernet-dev
+      gmap-mod-name-selector
+      gmap-mod-self
+      gmap-server
+      hosts-manager
+      ip-manager
+      libamxa
+      libamxb
+      libamxc
+      libamxd
+      libamxj
+      libamxm
+      libamxo
+      libamxp
+      libamxrt
+      libamxs
+      libamxt
+      libarchive
+      libcthulhu
+      libdhcpoptions
+      libdiscoping
+      libfiletransfer
+      libfwinterface
+      libfwrules
+      libgmap-client
+      libgmap-ext
       libusp
       libuspi
       libuspprotobuf
