@@ -1,13 +1,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=tr181-ipdiagnostics
-PKG_VERSION:=v0.6.0
+PKG_VERSION:=v0.9.3
 SHORT_DESCRIPTION:=Speedtest plugin
 
-PKG_SOURCE:=tr181-ipdiagnostics-v0.6.0.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-ipdiagnostics/-/archive/v0.6.0
-PKG_HASH:=75db8ffa58a71412efd52bafa833b179f03f16541f60e852079461349cab5fc4
-PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-ipdiagnostics-v0.6.0
+PKG_SOURCE:=tr181-ipdiagnostics-v0.9.3.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-ipdiagnostics/-/archive/v0.9.3
+PKG_HASH:=6c9ba48bdca1a1542ef985fbc4df82c0c0cc4c6db203867efeb67469d8ac3665
+PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-ipdiagnostics-v0.9.3
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE
@@ -50,6 +50,7 @@ define Package/$(PKG_NAME)
   DEPENDS += +libnetmodel
   DEPENDS += +iperf3
   DEPENDS += +iputils-ping
+  DEPENDS += +libfiletransfer
   MENU:=1
 endef
 

@@ -1,13 +1,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=mod-sahtrace
-PKG_VERSION:=v1.1.0
+PKG_VERSION:=v1.2.1
 SHORT_DESCRIPTION:=Module for sahtrace logging
 
-PKG_SOURCE:=mod-sahtrace-v1.1.0.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/modules/mod-sahtrace/-/archive/v1.1.0
-PKG_HASH:=0ddb2ed1a6b5c7473e0c4d19521464dc950c8c94ea9dd0da89c8801924e9403f
-PKG_BUILD_DIR:=$(BUILD_DIR)/mod-sahtrace-v1.1.0
+PKG_SOURCE:=mod-sahtrace-v1.2.1.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/modules/mod-sahtrace/-/archive/v1.2.1
+PKG_HASH:=f020a3b5e363afa77fc23ea675ba311833a7543cb218665bcd2b80da04e4f471
+PKG_BUILD_DIR:=$(BUILD_DIR)/mod-sahtrace-v1.2.1
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE

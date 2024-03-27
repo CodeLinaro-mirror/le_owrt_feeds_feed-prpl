@@ -1,13 +1,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=mod-pcm-svc
-PKG_VERSION:=v0.9.0
+PKG_VERSION:=v0.11.1
 SHORT_DESCRIPTION:=Upgrade Persistent Configuration Manager service module
 
-PKG_SOURCE:=mod-pcm-svc-v0.9.0.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/modules/mod-pcm-svc/-/archive/v0.9.0
-PKG_HASH:=c3f858f8d5471c31f1345d7b3937641e4b3b91c699be5be6f3ee6858bb480f77
-PKG_BUILD_DIR:=$(BUILD_DIR)/mod-pcm-svc-v0.9.0
+PKG_SOURCE:=mod-pcm-svc-v0.11.1.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/modules/mod-pcm-svc/-/archive/v0.11.1
+PKG_HASH:=5e1a500069c6c1b8d666ca6509cdd1cbb0b8293dd34cb5e25688f014fd7c19e5
+PKG_BUILD_DIR:=$(BUILD_DIR)/mod-pcm-svc-v0.11.1
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE

@@ -1,13 +1,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=pcm-manager
-PKG_VERSION:=v0.16.1
+PKG_VERSION:=v0.17.2
 SHORT_DESCRIPTION:=Upgrade Persistent Configuration Manager
 
-PKG_SOURCE:=tr181-pcm-v0.16.1.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-pcm/-/archive/v0.16.1
-PKG_HASH:=d9a87b521bdc5033147394cd84c06da2d8225c3206e9dd401958c87f1aa5ba21
-PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-pcm-v0.16.1
+PKG_SOURCE:=tr181-pcm-v0.17.2.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-pcm/-/archive/v0.17.2
+PKG_HASH:=d76dab9569687b33f9bb6f8a1c7da77bc7d31aeddc4b614f7187fe70fe09c12c
+PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-pcm-v0.17.2
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE
@@ -41,6 +41,7 @@ define Package/$(PKG_NAME)
   DEPENDS += +mod-dmext
   DEPENDS += +mod-pcm-svc
   DEPENDS += +libxml2
+  DEPENDS += +SAH_AMX_PCM_TARBALL:libarchive
   DEPENDS += +libopenssl
   MENU:=1
 endef
