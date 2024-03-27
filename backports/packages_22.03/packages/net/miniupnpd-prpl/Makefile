@@ -10,10 +10,10 @@ include $(TOPDIR)/rules.mk
 PKG_NAME:=miniupnpd-prpl
 PKG_RELEASE:=1
 
-PKG_VERSION:=gen_miniupnpd_2_3_3_v0.1.1
+PKG_VERSION:=gen_miniupnpd_2_3_3_v0.3.5
 PKG_SOURCE:=miniupnpd-$(PKG_VERSION).tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/mirrors/miniupnpd/-/archive/$(PKG_VERSION)
-PKG_HASH:=7707e2500f8c2044442229e0319c61fe5125863df090eb0a6795035aa63e9216
+PKG_SOURCE_URL:=https://gitlab.com/soft.at.home/forks/miniupnpd/-/archive/$(PKG_VERSION)
+PKG_HASH:=322258dce4dff0aef25e35f56754e7fbc1709dcf9efe3438281b7b348b225dfd
 PKG_BUILD_DIR:=$(BUILD_DIR)/miniupnpd-$(PKG_VERSION)
 
 UNPACK_CMD=$(HOST_TAR) -xf "$(DL_DIR)/$(PKG_SOURCE)" -C $(PKG_BUILD_DIR) --strip-components=2 miniupnpd-$(PKG_VERSION)/miniupnpd
@@ -31,16 +31,11 @@ include $(INCLUDE_DIR)/version.mk
 
 define Package/miniupnpd-prpl
   SECTION:=net
-  CATEGORY:=prpl Foundation
+  CATEGORY:=Network
   DEPENDS:= \
 	+libcap-ng \
 	+libmnl \
 	+libuuid \
-	+IPV6:ip6tables \
-	+IPV6:libip6tc \
-	+iptables \
-	+libip4tc \
-	+libnetfilter-conntrack \
 	+libamxb \
 	+libamxc \
 	+libamxd \
@@ -50,18 +45,8 @@ define Package/miniupnpd-prpl
   PROVIDES:=miniupnpd-iptables
   CONFLICTS:=miniupnpd-iptables miniupnpd-nftables
   TITLE:=Lightweight UPnP IGD, NAT-PMP & PCP daemon
-  SUBMENU:=Upstream Backports/Forks
+  SUBMENU:=Firewall
   URL:=https://miniupnp.tuxfamily.org/
-endef
-
-define Package/miniupnpd-nftables
-  $(call Package/miniupnpd/Default)
-  DEPENDS+= \
-	+libnftnl
-  TITLE+= (nftables)
-  VARIANT:=nftables
-  DEFAULT_VARIANT:=1
-  CONFLICTS:=miniupnpd-iptables
 endef
 
 define Build/Prepare
@@ -76,6 +61,7 @@ CONFIGURE_ARGS = \
 	--portinuse \
 	--firewall=amx \
 	--disable-fork \
+	--vendorcfg \
 	--strict
 
 TARGET_CFLAGS += $(FPIC) -flto

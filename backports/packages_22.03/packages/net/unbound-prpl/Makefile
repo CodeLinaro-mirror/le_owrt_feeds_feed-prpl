@@ -10,10 +10,10 @@ include $(TOPDIR)/rules.mk
 PKG_NAME:=unbound-prpl
 PKG_RELEASE:=$(AUTORELEASE)
 
-PKG_VERSION:=v0.4.0
+PKG_VERSION:=v0.4.1
 PKG_SOURCE:=unbound-$(PKG_VERSION).tar.gz
 PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/mirrors/unbound/-/archive/$(PKG_VERSION)
-PKG_HASH:=f87d7ab49c0b0b21d09ca3df6e84ee337214a41e6cdb7a6f2825ab212755fbf6
+PKG_HASH:=f663a1b67bf739a24eed71197dd8e1cc6f35529881c695679e412aa5f6c89258
 PKG_BUILD_DIR:=$(BUILD_DIR)/unbound-$(PKG_VERSION)
 
 PKG_MAINTAINER:=Eric Luehrsen <ericluehrsen@gmail.com>
@@ -44,7 +44,7 @@ define Package/unbound-prpl/Default
   TITLE:=Recursive DNS Server
   URL:=https://nlnetlabs.nl/projects/unbound/about
   DEPENDS:=+ca-bundle +libopenssl +@OPENSSL_WITH_EC +libexpat \
-                        +libamxb +libamxc +libamxd +libamxo +libamxp
+                       +libamxb +libamxc +libamxd +libamxo +libamxp
 endef
 
 define Package/unbound-daemon-prpl
