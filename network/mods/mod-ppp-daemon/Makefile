@@ -31,8 +31,7 @@ define Package/$(PKG_NAME)
   DEPENDS += +amxrt
   DEPENDS += +mod-netmodel
   DEPENDS += +libnetmodel
-  DEPENDS += +DEFAULT_firewall4:ppp-prpl
-  DEPENDS += +!DEFAULT_firewall4:ppp
+  DEPENDS += +ppp-prpl
   MENU:=1
 endef
 
