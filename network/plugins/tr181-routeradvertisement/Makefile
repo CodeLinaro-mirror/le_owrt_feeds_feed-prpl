@@ -1,13 +1,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=tr181-routeradvertisement
-PKG_VERSION:=v0.14.6
+PKG_VERSION:=v0.16.1
 SHORT_DESCRIPTION:=Implementation of Device
 
-PKG_SOURCE:=tr181-routeradvertisement-v0.14.6.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-routeradvertisement/-/archive/v0.14.6
-PKG_HASH:=aed44c45b8240eea0b06628b21f69b76a74792cc98d07f265066026d1ef81776
-PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-routeradvertisement-v0.14.6
+PKG_SOURCE:=tr181-routeradvertisement-v0.16.1.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-routeradvertisement/-/archive/v0.16.1
+PKG_HASH:=812605fb76b1dbab8c9e5c4785a3844cae8b8f289e2937640ff3bb4cd4b23d2f
+PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-routeradvertisement-v0.16.1
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE

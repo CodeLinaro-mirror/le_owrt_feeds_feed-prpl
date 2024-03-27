@@ -1,13 +1,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=tr181-bridging
-PKG_VERSION:=v2.3.4
+PKG_VERSION:=v2.7.0
 SHORT_DESCRIPTION:=Implementation of Device
 
-PKG_SOURCE:=tr181-bridging-v2.3.4.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-bridging/-/archive/v2.3.4
-PKG_HASH:=e319d35be8b2bd96cb6c4532c1e858ba270bb6254edec124a72367c160c90103
-PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-bridging-v2.3.4
+PKG_SOURCE:=tr181-bridging-v2.7.0.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-bridging/-/archive/v2.7.0
+PKG_HASH:=5d6bba1437d8c39f4f50c851f3661773aaeb37b862da2467df2b8cdb54136b9a
+PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-bridging-v2.7.0
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE

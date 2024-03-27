@@ -1,13 +1,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=ethernet-manager
-PKG_VERSION:=v1.20.1
+PKG_VERSION:=v1.20.3
 SHORT_DESCRIPTION:=Ethernet plugin
 
-PKG_SOURCE:=tr181-ethernet-v1.20.1.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-ethernet/-/archive/v1.20.1
-PKG_HASH:=73eeceb02ffaf5cd38b9d5ebcd6f546a8790db4af8bd70c25580a9d7786c1cb6
-PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-ethernet-v1.20.1
+PKG_SOURCE:=tr181-ethernet-v1.20.3.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-ethernet/-/archive/v1.20.3
+PKG_HASH:=9c675bc8cc1534444bf0ae31cf273a7cbcd8c91dc2e876e714442c1f785f7cc7
+PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-ethernet-v1.20.3
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE
@@ -42,6 +42,7 @@ define Package/$(PKG_NAME)
   DEPENDS += +mod-vlan-ioctl
   DEPENDS += +mod-vlan-uci
   DEPENDS += +mod-netmodel
+  DEPENDS += +mod-dmext
   MENU:=1
 endef
 

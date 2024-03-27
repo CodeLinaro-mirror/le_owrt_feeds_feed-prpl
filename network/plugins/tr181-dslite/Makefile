@@ -1,13 +1,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=tr181-dslite
-PKG_VERSION:=v0.8.2
+PKG_VERSION:=v0.10.0
 SHORT_DESCRIPTION:=TR-181 compatible DSLite plugin
 
-PKG_SOURCE:=tr181-dslite-v0.8.2.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-dslite/-/archive/v0.8.2
-PKG_HASH:=0bb328033feb409823d68c8281eae4a719648cd22824fb4c3f4b26fc9e0e3212
-PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-dslite-v0.8.2
+PKG_SOURCE:=tr181-dslite-v0.10.0.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-dslite/-/archive/v0.10.0
+PKG_HASH:=2de5f4352601006abab122c997d6e2c3b1338322996700886b8682758a8e56c7
+PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-dslite-v0.10.0
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE

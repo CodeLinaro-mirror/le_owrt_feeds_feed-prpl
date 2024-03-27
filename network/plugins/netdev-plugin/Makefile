@@ -1,13 +1,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=netdev-plugin
-PKG_VERSION:=v1.11.2
+PKG_VERSION:=v1.11.4
 SHORT_DESCRIPTION:=NetDev monitors the operating system's network devices
 
-PKG_SOURCE:=netdev-v1.11.2.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/netdev/-/archive/v1.11.2
-PKG_HASH:=54949d3174659a263af5429321954106eeb994a18e2567ff62c95152c7d104bc
-PKG_BUILD_DIR:=$(BUILD_DIR)/netdev-v1.11.2
+PKG_SOURCE:=netdev-v1.11.4.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/netdev/-/archive/v1.11.4
+PKG_HASH:=b0fde19c52e36fb49507ff60f7b53e88b637c063d0091c3399cc06793adac9d9
+PKG_BUILD_DIR:=$(BUILD_DIR)/netdev-v1.11.4
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE

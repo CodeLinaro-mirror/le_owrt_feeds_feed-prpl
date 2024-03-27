@@ -1,13 +1,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=mod-logical-api
-PKG_VERSION:=v0.6.4
+PKG_VERSION:=v0.8.2
 SHORT_DESCRIPTION:=High Level API for configuring interface hierarchies
 
-PKG_SOURCE:=mod-logical-api-v0.6.4.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/modules/mod-logical-api/-/archive/v0.6.4
-PKG_HASH:=23e814b5b172ac4685c07be27b67313f674bb6087fbcc9bce66eaeb84c5171aa
-PKG_BUILD_DIR:=$(BUILD_DIR)/mod-logical-api-v0.6.4
+PKG_SOURCE:=mod-logical-api-v0.8.2.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/modules/mod-logical-api/-/archive/v0.8.2
+PKG_HASH:=108758a9d50f5b7d3809d9ad0404df0f35d5d3ec4f62137c7c9316ee60774f71
+PKG_BUILD_DIR:=$(BUILD_DIR)/mod-logical-api-v0.8.2
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE
