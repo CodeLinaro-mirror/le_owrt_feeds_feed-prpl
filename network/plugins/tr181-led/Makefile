@@ -1,13 +1,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=tr181-led
-PKG_VERSION:=v0.4.7
+PKG_VERSION:=v0.6.0
 SHORT_DESCRIPTION:=TR-181 compatible plugin for device LEDs management
 
-PKG_SOURCE:=tr181-led-v0.4.7.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-led/-/archive/v0.4.7
-PKG_HASH:=32c985a5e520d81421f55806e6695a176b2c7ab5b1e47c31286b21ba2b51b01f
-PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-led-v0.4.7
+PKG_SOURCE:=tr181-led-v0.6.0.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-led/-/archive/v0.6.0
+PKG_HASH:=596a2022127532c4115a5bb4eceb400746fdb6193e90a6e32b7a210e24ad621e
+PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-led-v0.6.0
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE
@@ -26,7 +26,7 @@ include $(INCLUDE_DIR)/package.mk
 
 define Package/$(PKG_NAME)
   CATEGORY:=prpl Foundation
-  SUBMENU:=TR-181 Managers
+  SUBMENU:=Plugins
   TITLE:=$(SHORT_DESCRIPTION)
   URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-led
   DEPENDS += +libamxc
