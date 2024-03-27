@@ -1,13 +1,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=librlyeh
-PKG_VERSION:=v1.1.2
-SHORT_DESCRIPTION:=library for handling of OCI registries 
+PKG_VERSION:=v1.1.4
+SHORT_DESCRIPTION:=The module librlyeh provides functions and datastructures to interact with OCI registries
 
-PKG_SOURCE:=librlyeh-v1.1.2.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/lcm/libraries/librlyeh/-/archive/v1.1.2
-PKG_HASH:=e5951e7d2cdc785a58eb30fc74c7c0d739e19aa300f3d78d0513d1553ffbe9fc
-PKG_BUILD_DIR:=$(BUILD_DIR)/librlyeh-v1.1.2
+PKG_SOURCE:=librlyeh-v1.1.4.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/lcm/libraries/librlyeh/-/archive/v1.1.4
+PKG_HASH:=1e4f9adc005ad3292db577849621d36680ed2f5a595d87e71071e0a8b756bf56
+PKG_BUILD_DIR:=$(BUILD_DIR)/librlyeh-v1.1.4
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE

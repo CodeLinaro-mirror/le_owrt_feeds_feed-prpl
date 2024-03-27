@@ -1,13 +1,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=cthulhu-dhcpc
-PKG_VERSION:=v1.2.3
+PKG_VERSION:=v1.3.0
 SHORT_DESCRIPTION:=Add dhcp client support to Cthulhu sandboxes
 
-PKG_SOURCE:=cthulhu-dhcpc-v1.2.3.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/lcm/plugins/cthulhu/cthulhu-dhcpc/-/archive/v1.2.3
-PKG_HASH:=c57f116bda1f82da9254670e1f7e3ff1a0160184bf6548820ce28dfb7e3c204c
-PKG_BUILD_DIR:=$(BUILD_DIR)/cthulhu-dhcpc-v1.2.3
+PKG_SOURCE:=cthulhu-dhcpc-v1.3.0.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/lcm/plugins/cthulhu/cthulhu-dhcpc/-/archive/v1.3.0
+PKG_HASH:=154c2a7a3687356695acf07747dacb84cef8bfb0394c8e87b6900bf1d1a613ae
+PKG_BUILD_DIR:=$(BUILD_DIR)/cthulhu-dhcpc-v1.3.0
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE
