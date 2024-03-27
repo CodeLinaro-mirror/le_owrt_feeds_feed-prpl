@@ -1,13 +1,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=libamxb
-PKG_VERSION:=v4.7.21
+PKG_VERSION:=v4.8.2
 SHORT_DESCRIPTION:=Bus agnostic C API (mediator)
 
-PKG_SOURCE:=libamxb-v4.7.21.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/ambiorix/libraries/libamxb/-/archive/v4.7.21
-PKG_HASH:=adf1bf38545f12c99dc4f0ea4a09ffb358fc32ff52d441897d1f1e04bbd9c084
-PKG_BUILD_DIR:=$(BUILD_DIR)/libamxb-v4.7.21
+PKG_SOURCE:=libamxb-v4.8.2.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/ambiorix/libraries/libamxb/-/archive/v4.8.2
+PKG_HASH:=9d83d0fd591f3572ebf039c28b3377127d7db5133c7f8ce829bbe0c09d9c9b0e
+PKG_BUILD_DIR:=$(BUILD_DIR)/libamxb-v4.8.2
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE
