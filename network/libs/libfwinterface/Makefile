@@ -1,13 +1,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=libfwinterface
-PKG_VERSION:=v1.5.0
-SHORT_DESCRIPTION:=abstraction layer between libfwrules and system firewall
+PKG_VERSION:=v1.6.0
+SHORT_DESCRIPTION:=A library providing interfaces between lib_fwrules and netfilter
 
-PKG_SOURCE:=libfwinterface-v1.5.0.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/libraries/libfwinterface/-/archive/v1.5.0
-PKG_HASH:=c045778f267c845f83f3841b149cb7ce299aee40401584aba763f7675fe99dda
-PKG_BUILD_DIR:=$(BUILD_DIR)/libfwinterface-v1.5.0
+PKG_SOURCE:=libfwinterface-v1.6.0.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/libraries/libfwinterface/-/archive/v1.6.0
+PKG_HASH:=b261647f8de9a5ed4299d628463f64b21d3fd4b5e32167fff96bf31af475bb7c
+PKG_BUILD_DIR:=$(BUILD_DIR)/libfwinterface-v1.6.0
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE

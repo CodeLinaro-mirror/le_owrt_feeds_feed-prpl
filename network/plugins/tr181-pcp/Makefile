@@ -1,13 +1,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=tr181-pcp
-PKG_VERSION:=v0.7.2
+PKG_VERSION:=v0.9.0
 SHORT_DESCRIPTION:=Port control protocol
 
-PKG_SOURCE:=tr181-pcp-v0.7.2.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-pcp/-/archive/v0.7.2
-PKG_HASH:=1efda0954eccd3ce2a9e40ce2129f5c1501d2425bd574dfde30705f89633345a
-PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-pcp-v0.7.2
+PKG_SOURCE:=tr181-pcp-v0.9.0.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-pcp/-/archive/v0.9.0
+PKG_HASH:=eeadb734a9353d61fb5a88ef85996921081f2d5a9cdf9ac6f8927b7f1908ab8e
+PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-pcp-v0.9.0
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE
