@@ -17,7 +17,7 @@ config SAH_AMX_TR181_QOS_ORDER
 
 config SAH_AMX_TR181_QOS_DEVICE_BASED_CLASSIFICATION
     bool "Enable device based classification"
-    default y
+    default n
 
 endmenu
 
