@@ -1,0 +1,49 @@
+diff --git a/src/amxb_ba_register.c b/src/amxb_ba_register.c
+index ce918c5..e65cc99 100644
+--- a/src/amxb_ba_register.c
++++ b/src/amxb_ba_register.c
+@@ -79,7 +79,6 @@ int amxb_register(amxb_bus_ctx_t* const ctx,
+ 
+     when_null(ctx, exit);
+     when_null(ctx->bus_ctx, exit);
+-    when_not_null(ctx->dm, exit);
+     when_null(dm, exit);
+ 
+     fns = ctx->bus_fn;
+diff --git a/src/amxb_backend_mngr.c b/src/amxb_backend_mngr.c
+index 376f011..b4d23a9 100644
+--- a/src/amxb_backend_mngr.c
++++ b/src/amxb_backend_mngr.c
+@@ -601,6 +601,7 @@ exit:
+ 
+ void amxb_be_remove_all(void) {
+     amxc_htable_clean(&amxb_backends, amxb_be_remove_backend);
++    amxb_conf = NULL;
+ }
+ 
+ amxc_array_t* amxb_be_list(void) {
+diff --git a/test/amxb_ba_register/test_amxb_ba_register.c b/test/amxb_ba_register/test_amxb_ba_register.c
+index 7f1e8e4..d604ace 100644
+--- a/test/amxb_ba_register/test_amxb_ba_register.c
++++ b/test/amxb_ba_register/test_amxb_ba_register.c
+@@ -179,13 +179,19 @@ void test_amxb_register(UNUSED void** state) {
+     assert_int_equal(amxb_register(ctx, &mydm), AMXB_ERROR_NOT_SUPPORTED_OP);
+     amxb_free(&ctx);
+ 
+-
+     return_val = 0;
+     assert_int_equal(amxb_connect(&ctx, "xbus://test:80/var/run/xbus.sock"), 0);
+     amxb_disconnect(ctx);
+     assert_int_not_equal(amxb_register(ctx, &mydm), 0);
+     amxb_free(&ctx);
+ 
++    // Can register twice
++    return_val = 0;
++    assert_int_equal(amxb_connect(&ctx, "xbus://test:80/var/run/xbus.sock"), 0);
++    assert_int_equal(amxb_register(ctx, &mydm), return_val);
++    assert_int_equal(amxb_register(ctx, &mydm), return_val);
++    amxb_free(&ctx);
++
+     assert_int_not_equal(amxb_register(ctx, &mydm), 0);
+ 
+     assert_int_equal(amxb_be_unregister(&dummy_be1), 0);
