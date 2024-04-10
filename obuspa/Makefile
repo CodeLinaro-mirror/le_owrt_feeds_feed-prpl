@@ -8,7 +8,7 @@ PKG_SOURCE_URL:=https://github.com/BroadbandForum/obuspa.git
 PKG_MIRROR_HASH:=001ee64cf779e5915d21df5825f5598a65ba4586c5dcbbe841d9c7eb855df40e
 PKG_SOURCE_VERSION:=e797ec457cbc035b87817075b58c2941d4b4caab
 
-PKG_MAINTAINER:=support.prpl@commscope.com
+PKG_MAINTAINER:=support.prpl@vantiva.com
 PKG_LICENSE:=BSD-3-Clause
 PKG_LICENSE_FILES:=LICENSE
 PKG_FIXUP:=autoreconf
