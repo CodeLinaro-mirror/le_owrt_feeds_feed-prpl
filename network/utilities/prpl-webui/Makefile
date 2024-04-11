@@ -34,8 +34,8 @@ endef
 Build/Compile = $(Build/Compile/Default)
 
 define Package/prpl-webui/install
-	$(INSTALL_DIR) $(1)/www
-	$(CP) $(PKG_BUILD_DIR)/dist/* $(1)/www/
+	$(INSTALL_DIR) $(1)/webui/htdocs
+	$(CP) $(PKG_BUILD_DIR)/dist/* $(1)/webui/htdocs
 	$(CP) ./files/* $(1)/
 endef
 
