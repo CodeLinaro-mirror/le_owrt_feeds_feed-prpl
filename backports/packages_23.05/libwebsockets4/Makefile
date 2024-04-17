@@ -8,12 +8,12 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=libwebsockets4
-PKG_VERSION:=4.2.1
-PKG_RELEASE:=2
+PKG_VERSION:=4.3.2
+PKG_RELEASE:=1
 
 PKG_SOURCE:=$(PKG_NAME)4-$(PKG_VERSION).tar.gz
 PKG_SOURCE_URL:=https://codeload.github.com/warmcat/libwebsockets/tar.gz/v$(PKG_VERSION)?
-PKG_HASH:=842da21f73ccba2be59e680de10a8cce7928313048750eb6ad73b6fa50763c51
+PKG_HASH:=6a85a1bccf25acc7e8e5383e4934c9b32a102880d1e4c37c70b27ae2a42406e1
 
 PKG_SOURCE_VERSION:=v$(PKG_VERSION)
 
@@ -50,9 +50,10 @@ define Package/libwebsockets4/Default
 	CATEGORY:=prpl Foundation
 	SUBMENU:=Upstream Backports/Forks
 	TITLE:=libwebsockets4
-	DEPENDS:=+zlib +libcap
+	DEPENDS:=+zlib +libcap +libubox
 	URL:=https://libwebsockets.org
 	PROVIDES:= libwebsockets4
+	MAINTAINER:=Karl Palsson <karlp@etactica.com>
 endef
 
 define Package/libwebsockets4-openssl
@@ -60,6 +61,7 @@ define Package/libwebsockets4-openssl
 	TITLE += (OpenSSL)
 	DEPENDS += +libopenssl
 	VARIANT:=openssl
+	CONFLICTS:=libwebsockets4-full
 endef
 
 define Package/libwebsockets4-mbedtls
@@ -67,6 +69,8 @@ define Package/libwebsockets4-mbedtls
 	TITLE += (mbedTLS)
 	DEPENDS += +libmbedtls
 	VARIANT:=mbedtls
+	PROVIDES:=libwebsockets4
+	CONFLICTS:=libwebsockets4-openssl
 endef
 
 define Package/libwebsockets4-full
@@ -74,6 +78,7 @@ define Package/libwebsockets4-full
 	TITLE += (Full - OpenSSL, libuv, plugins, CGI)
 	DEPENDS += +libopenssl +libuv +libevent2
 	VARIANT:=full
+	PROVIDES:=libwebsockets4 libwebsockets4-openssl
 endef
 
 ifeq ($(BUILD_VARIANT),openssl)
