@@ -15,9 +15,13 @@ documentation:
     - sudo apt-get update && sudo apt-get install -y gpg
     - sudo sh -c "echo deb https://nexus.rd.softathome.com/repository/apt sah main > /etc/apt/sources.list.d/softathome.list"
     - sudo sh -c "curl -s https://gitlab.com/soft.at.home/docker/base/-/raw/main/resources/SoFa_09C2ED61_Public.asc | gpg --dearmor > /etc/apt/trusted.gpg.d/sofa.gpg"
-    - sudo apt-get update && sudo apt-get install -y amxo-cg amxo-xml-to doxygen graphviz
+    - sudo apt-get update && sudo apt-get install -y amxo-cg amxo-xml-to doxygen graphviz quilt
+
+    - make package/timingila/prepare V=sc QUILT=1
+    - ( pushd build_dir/target-x86_64_musl/timingila-* ; quilt push -a ; popd )
 
     - for package in $(./scripts/feeds list -r ci | cut -f1); do echo "Preparing sources for ${package}..."; make package/$package/prepare > /dev/null 2>&1 || true; done
+
     - >
       for target in $(find $(pwd)/build_dir -name makefile -not -wholename "*/doc/*" -exec grep -H amxo-cg {} \; | cut -d: -f1 | xargs dirname); do
         make -C "$target" doc || true
