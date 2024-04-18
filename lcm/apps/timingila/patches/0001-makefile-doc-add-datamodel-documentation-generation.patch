@@ -1,0 +1,47 @@
+From 5851f9c5c984fe26425567bb3e0134952b89b7e6 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Petr=20=C5=A0tetiar?= <petr.stetiar@prplfoundation.org>
+Date: Thu, 18 Apr 2024 14:09:44 +0000
+Subject: [PATCH] makefile: doc: add datamodel documentation generation
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Currently its not possible to generate datamodel documentation from the
+ODL files, because the Make doc target lacks standard boilerplate. So
+lets fix it by adding the missing bits and align timingila with other
+prplWare components.
+
+Extend doc target in Makefile to include ODL files and output formats
+
+Fixes: LCM-777
+References: PCF-752
+Signed-off-by: Petr Štetiar <petr.stetiar@prplfoundation.org>
+---
+ makefile | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/makefile b/makefile
+index ada686f2a59a..1f1500ba7285 100644
+--- a/makefile
++++ b/makefile
+@@ -62,6 +62,20 @@ changelog:
+ 	$(call create_changelog)
+ 
+ doc:
++	$(eval ODLFILES += odl-ambiorix/timingila.odl)
++	$(eval ODLFILES += odl-ambiorix/timingila_defaults.odl)
++	$(eval ODLFILES += odl-ambiorix/timingila_definition.odl)
++	$(eval ODLFILES += odl-ambiorix/softwaremodules_defaults.odl)
++	$(eval ODLFILES += odl-ambiorix/softwaremodules_definition.odl)
++	$(eval ODLFILES += odl-ambiorix/softwaremodules_mapping.odl)
++
++	mkdir -p output/xml
++	mkdir -p output/html
++	mkdir -p output/confluence
++	amxo-cg -Gxml,output/xml/$(COMPONENT).xml $(or $(ODLFILES), "")
++	amxo-xml-to -x html -o output-dir=output/html -o title="$(COMPONENT)" -o version=$(VERSION) -o sub-title="Datamodel reference" output/xml/*.xml
++	amxo-xml-to -x confluence -o output-dir=output/confluence -o title="$(COMPONENT)" -o version=$(VERSION) -o sub-title="Datamodel reference" output/xml/*.xml
++
+ 	$(MAKE) -C doc doc
+ 
+ 
