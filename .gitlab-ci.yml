@@ -1,287 +1,70 @@
 variables:
   CI_DESIGNATED_BRANCH: prplos
-  CI_SDK_PIPELINE_SOURCE: parent_pipeline
 
 include:
-  - local: .gitlab/check.yml
   - remote: https://gitlab.com/prpl-foundation/prplOS/prplos/-/raw/prplos/.gitlab/sdk.yml
 
-stages:
-  - check
-  - generate
-  - build
-
-.expensive_job_rules:
-  rules:
-    - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DESIGNATED_BRANCH
-
-generate full:
-  rules:
-    - !reference [.expensive_job_rules, rules]
-  extends: .generate
+documentation:
+  stage: build
+  extends: .build feed with x86-64 SDK
+  tags:
   variables:
-    CI_SDK_TARGETS: |
-      x86-64
-      ipq807x-generic
-      mvebu-cortexa9
-
-generate:
-  rules:
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-      when: manual
-    - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH != $CI_DESIGNATED_BRANCH
-      when: manual
-  extends: .generate
-  variables:
-    CI_SDK_TARGETS: |
-      x86-64
-
-.generate:
-  extends: .generate SDK package build jobs
-  variables:
-    CI_SDK_BUILD_PACKAGES: |
-      acl-manager
-      amx-fcgi
-      amxb-inspect
-      amx-cli
-      amx-processmonitor
-      amxo-cg
-      amxrt
-      cthulhu
-      cthulhu-dhcpc
-      cthulhu-lxc
-      cthulhu-networking
-      debug-information
-      deviceinfo-manager
-      dhcpv4-manager
-      dhcpv6s-manager
-      ethernet-manager
-      fcgi
-      gmap-client
-      gmap-mibs-common
-      gmap-mod-ethernet-dev
-      gmap-mod-name-selector
-      gmap-mod-self
-      gmap-server
-      hosts-manager
-      ip-manager
-      libamxa
-      libamxb
-      libamxc
-      libamxd
-      libamxj
-      libamxm
-      libamxo
-      libamxp
-      libamxrt
-      libamxs
-      libamxt
-      libarchive
-      libcthulhu
-      libdhcpoptions
-      libdiscoping
-      libfiletransfer
-      libfwinterface
-      libfwrules
-      libgmap-client
-      libgmap-ext
-      libimtp
-      libipat
-      liblcm
-      libnetlink-utils
-      libnetmodel
-      libocispec
-      libpacket-interception
-      libpcp
-      libqoscommon
-      librlyeh
-      libqosmod
-      libqosmodule
-      libqosnode
-      libsahtrace
-      libswla
-      libswlc
-      libtr69-engine
-      libwebsockets4
-      lua-amx
-      miniupnpd-prpl
-      moca-manager
-      mod-amxb-ubus
-      mod-autosensing
-      mod-ba-cli
-      mod-dhcpv4c
-      mod-dm-cli
-      mod-dmext
-      mod-dmproxy
-      mod-dmstats
-      mod-dns-unbound
-      mod-fw-amx
-      mod-fw-host
-      mod-httpaccess-lighttpd
-      mod-logical-api
-      mod-lua-amx
-      mod-netmodel
-      mod-pcm-svc
-      mod-qos-tc
-      mod-ra-radvd
-      mod-sahtrace
-      mod-sahtrace
-      mod-vlan-ioctl
-      mod-vlan-uci
-      mod-whm-dummy
-      mod-whm-haze
-      mod-xpon-prpl
-      multisettings
-      netdev-plugin
-      netmodel
-      netmodel-bridge
-      netmodel-clients
-      netmodel-dhcpv4
-      netmodel-dhcpv6
-      netmodel-dslite
-      netmodel-ethernet
-      netmodel-ip
-      netmodel-iprouter
-      netmodel-logical
-      netmodel-netdev
-      netmodel-ppp
-      netmodel-radio
-      netmodel-ssid
-      netmodel-vlan
-      netmodel-xpon
-      obuspa
-      odl-generator
-      packet-interception
-      pcm-manager
-      ppp-prpl
-      prpl-webui
-      pwhm
-      rlyeh
-      routing-manager
-      ssh-server
-      station-sniffer
-      syslog-ng2
-      time-manager
-      timingila
-      timingila-cthulhu
-      timingila-rlyeh
-      tr069-manager
-      tr181-bridging
-      tr181-button
-      tr181-device
-      tr181-dhcpv4client
-      tr181-dhcpv6client
-      tr181-dns
-      tr181-dnssd
-      tr181-dslite
-      tr181-dynamicdns
-      tr181-firewall
-      tr181-httpaccess
-      tr181-ipdiagnostics
-      tr181-led
-      tr181-logical
-      tr181-neighbordiscovery
-      tr181-pcp
-      tr181-ppp
-      tr181-qos
-      tr181-routeradvertisement
-      tr181-security
-      tr181-upnp
-      tr181-usermanagement
-      tr181-xpon
-      unbound-prpl
-      uriparser
-      wan-autosensing
-      wan-manager
-
-.generate SDK package build jobs:
-  stage: generate
-  image: alpine
-
-  variables:
-    CI_SDK_BUILD_PACKAGES: |
-      please-provide
-    CI_SDK_PACKAGE_JOBS_TEMPLATE: |
-      {% if env['CI_SDK_PIPELINE_SOURCE'] %}
-      workflow:
-        rules:
-          - if: $$CI_PIPELINE_SOURCE == "{{ env['CI_SDK_PIPELINE_SOURCE'] }}"
-      {% endif %}
-      include:
-        - remote: https://gitlab.com/prpl-foundation/prplos/prplos/-/raw/prplos/.gitlab/sdk.yml
-      {% for sdk in env['CI_SDK_TARGETS'].rstrip().split("\n") %}
-        {% for package in env['CI_SDK_BUILD_PACKAGES'].rstrip().split("\n") %}
-      build {{ package | trim }} with {{ sdk | trim }} SDK:
-        extends: .build feed with {{ sdk | trim }} SDK
-        variables:
-          CI_SDK_BUILD_PACKAGES: {{ package | trim }}
-          CI_SDK_BUILD_CONFIG_EXTRA: +PACKAGE_{{ package | trim }}
-        {% endfor %}
-      {% endfor %}
-
-  before_script:
-    - apk add py3-jinja2
+    CI_SDK_INSTALL_FEEDS: ""
 
   script:
-    - |
-      echo "$CI_SDK_PACKAGE_JOBS_TEMPLATE" | python3 -c '
-      import os
-      import sys
-      import jinja2
-      sys.stdout.write(
-        jinja2.Template(sys.stdin.read()
-      ).render(env=os.environ))' > sdk-package-jobs.yml
-    - cat sdk-package-jobs.yml
+    - sudo apt-get update && sudo apt-get install -y gpg
+    - sudo sh -c "echo deb https://nexus.rd.softathome.com/repository/apt sah main > /etc/apt/sources.list.d/softathome.list"
+    - sudo sh -c "curl -s https://gitlab.com/soft.at.home/docker/base/-/raw/main/resources/SoFa_09C2ED61_Public.asc | gpg --dearmor > /etc/apt/trusted.gpg.d/sofa.gpg"
+    - sudo apt-get update && sudo apt-get install -y amxo-cg amxo-xml-to doxygen
+
+    - for package in $(./scripts/feeds list -r ci | cut -f1); do echo "Preparing sources for ${package}..."; make package/$package/prepare > /dev/null 2>&1 || true; done
+    - >
+      for target in $(find $(pwd)/build_dir -name makefile -not -wholename "*/doc/*" -exec grep -H amxo-cg {} \; | cut -d: -f1 | xargs dirname); do
+        make -C "$target" doc || true
+      done
+
+    - mkdir -p "$(pwd)/prplmesh/output/xml"
+    - >
+      ( cd build_dir/target-*/prplMesh-* &&
+        ( sed -n '12,24p' CMakeLists.txt ; cat controller/nbapi/CMakeLists.txt ) > controller/nbapi/CMakeLists.txt.new &&
+        mv controller/nbapi/CMakeLists.txt.new controller/nbapi/CMakeLists.txt &&
+        "$CI_SDK_TOPDIR/staging_dir/host/bin/cmake" \
+          -DCMAKE_INSTALL_PREFIX=build/install \
+          -DCMAKE_MULTIAP_OUTPUT_DIRECTORY=$(pwd)/output \
+          -B$(pwd)/build \
+          -S$(pwd)/controller/nbapi )
+    - amxo-cg --no-warnings --generator xml,$(pwd)/prplmesh/output/xml/prplmesh.xml build_dir/target-*/prplMesh-*/output/config/odl/odl/controller.odl
+
+    - mkdir -p "$(pwd)/output/html"
+    - find $(pwd) -type f -wholename "*/output/xml/*.xml" -not -name "*.odl.xml" -exec sed -i 's;/home/builder/build_dir/target-[a-z0-9_-]*;;g' {} \;
+    - find $(pwd) -type f -wholename "*/output/xml/*.xml" -not -name "*.odl.xml" | xargs amxo-xml-to -x merge -o output-dir=$(pwd)/output
+
+    - for xsl in csv confluence tr181 wiki; do mkdir -p "$(pwd)/output/$xsl" && amxo-xml-to -x $xsl -o output-dir="$(pwd)/output/$xsl" $(pwd)/output/merge.out; done
+
+    - amxo-xml-to -x html -o stylesheet=prpl_style.css -o title=prplOS -o version=Snapshot -o output-dir="$(pwd)/output/html" $(pwd)/output/merge.out
+    - ( cd "$(pwd)/output" &&
+        mv merge.out result.xml &&
+        mv tr181/tr181.out tr181.xml && rm -fr tr181 &&
+        mv wiki/wiki.out result.markdown && rm -fr wiki &&
+        mv csv/csv.out result.csv && rm -fr csv &&
+        mv confluence/confluence.out result.confluence && rm -fr confluence
+      )
+    - mv "$(pwd)/output" "$CI_PROJECT_DIR"
 
   artifacts:
+    expire_in: 1 month
+    when: always
     paths:
-      - sdk-package-jobs.yml
+      - logs/
+      - output/
+      - ./feed-packages-hash-issues.patch
 
-build:
-  rules:
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-    - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH != $CI_DESIGNATED_BRANCH
-  extends: .execute SDK package build jobs
-
-build full:
-  rules:
-    - !reference [.expensive_job_rules, rules]
+pages:
   stage: build
   needs:
-    - generate full
-
-  trigger:
-    include:
-      - artifact: sdk-package-jobs.yml
-        job: generate full
-    strategy: depend
-
-.build prplmesh with SDK:
-  rules:
-    - !reference [.expensive_job_rules, rules]
-  tags:
-    - firmware-builder
-  extends: .build feed with SDK
-  variables:
-    CI_SDK_BUILD_PACKAGES: prplmesh
-    CI_SDK_INSTALL_FEEDS: base packages
-    CI_SDK_BUILD_CONFIG: >
-      +BUILD_LOG -AUTOREMOVE -ALL -ALL_NONSHARED -ALL_KMODS -SIGNED_PACKAGES +PACKAGE_wpad-basic +PACKAGE_kmod-mac80211-hwsim +USE_PRPLMESH_WHM +PACKAGE_pwhm +PACKAGE_prplmesh +PACKAGE_prplmesh-unit-tests
-
-build prplmesh with ipq807x-generic SDK:
-  extends: .build prplmesh with SDK
-  variables:
-    CI_SDK_IMAGE: registry.gitlab.com/prpl-foundation/prplos/prplos/$CI_DESIGNATED_BRANCH/sdk-ipq807x-generic:latest
-
-build prplmesh with mvebu-cortexa9 SDK:
-  extends: .build prplmesh with SDK
-  variables:
-    CI_SDK_IMAGE: registry.gitlab.com/prpl-foundation/prplos/prplos/$CI_DESIGNATED_BRANCH/sdk-mvebu-cortexa9:latest
-
-build prplmesh with x86-64 SDK:
-  rules:
-    - !reference [generate, rules]
-    - !reference [.expensive_job_rules, rules]
-  extends: .build prplmesh with SDK
-  variables:
-    CI_SDK_IMAGE: registry.gitlab.com/prpl-foundation/prplos/prplos/$CI_DESIGNATED_BRANCH/sdk-x86-64:latest
+    - documentation
+  script:
+    - mv output/html public
+  artifacts:
+    paths:
+      - public
