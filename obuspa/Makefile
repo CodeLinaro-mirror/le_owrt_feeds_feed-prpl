@@ -1,14 +1,14 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=obuspa
-PKG_VERSION:=v8.0.0-pre_release
+PKG_VERSION:=v8.0.1
 
 PKG_SOURCE_PROTO:=git
 PKG_SOURCE_URL:=https://github.com/BroadbandForum/obuspa.git
 PKG_MIRROR_HASH:=1224d3cfbbdd29e9a850feccf02319d1371b72ff996ea9647aa745af021908c8
 PKG_SOURCE_VERSION:=5f4cb950f02e341301c54faa455bc473d9484587
 
-PKG_MAINTAINER:=support.prpl@commscope.com
+PKG_MAINTAINER:=support.prpl@vantiva.com
 PKG_LICENSE:=BSD-3-Clause
 PKG_LICENSE_FILES:=LICENSE
 PKG_FIXUP:=autoreconf
