@@ -1,0 +1,43 @@
+--- a/scripts/00_environment_mfg_helper.sh
++++ b/scripts/00_environment_mfg_helper.sh
+@@ -6,25 +6,24 @@ if [[ -f "/etc/env.d/00_environment_common.sh" ]]; then
+     exit 0
+ fi
+ 
++# Hardware MAC address can be setup in variety of ways by manufacturer. Following code tries to find a good match.
++# - some manufacturer set it in /proc/environment/ethaddr
++# - some manufacturer sets it on kernel command line
++# - Assume first physical interface assigned in br-lan has a proper MAC Address setup
+ if [ -f "/proc/environment/ethaddr" ]; then
+-    HWMACADDRESS=$(cat /proc/environment/ethaddr)
+-elif uci -q get network.lan.macaddr; then
+-    HWMACADDRESS=$(uci get network.lan.macaddr)
++    HWMACADDRESS=$(cat /proc/environment/ethaddr  | tr [a-f] [A-F])
+ elif grep -q ethaddr /proc/cmdline; then
+-    HWMACADDRESS=$(awk 'BEGIN{RS=" ";FS="="} $1 == "ethaddr" {print $2}' /proc/cmdline)
+-else
+-    for i in 1 2 3 ; do
+-        ADDR=$(cat /sys/class/net/br-lan/address)
+-        if [ -n "$ADDR" ] ; then
+-            HWMACADDRESS=$ADDR
+-            break;
+-        fi
+-        sleep 1
+-    done
++    HWMACADDRESS=$(awk 'BEGIN{RS=" ";FS="="} $1 == "ethaddr" {print $2}' /proc/cmdline  | tr [a-f] [A-F])
++elif [ -f "/etc/networklayout.json" ]
++    LANIFNAME=$(jsonfilter -i "/etc/networklayout.json" -e '@.Bridges.Lan.Ports[0].Name')
++    LANIFNAMEADDR=$(cat /sys/class/net/${LANIFNAME}/address | tr [a-f] [A-F])
++    if [ -n "$LANIFNAMEADDR" ] ; then
++        HWMACADDRESS=$LANIFNAMEADDR
++    fi
+ fi
+ 
+-# Persistent MANUFACTUREROUI and SERIALNUMBER are needed for TR-069 compliance
+-# If no source provides a MAC, generate a random one to use as serial
++# Persistent MANUFACTUREROUI and SERIALNUMBER are mandatory for TR-069 compliance
++# If no above source provided a MAC, generate a random one to use as serial
+ if [ -z $HWMACADDRESS ]; then
+     dummy_mac_path="/etc/config/macaddr_generated" 
+     # Check if a MAC has already been generated
+
