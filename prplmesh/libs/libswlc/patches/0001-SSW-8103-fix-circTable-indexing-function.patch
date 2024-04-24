@@ -1,0 +1,56 @@
+From 3c204f5c1d49164ca4d2e14fdcf6cb90e861413a Mon Sep 17 00:00:00 2001
+From: sahbot <support.opensource@softathome.com>
+Date: Thu, 14 Mar 2024 20:15:42 +0100
+Subject: [PATCH] Issue : SSW-8103 fix circTable indexing function
+
+Problem:
+- libswla unit tests failing
+
+Cause:
+- change in circTable internal function
+
+Solution:
+in function s_indexToTableIndex
+- revert changes from commit 70dfc84c
+- increase the priority of baseIndex >= fillVals so special value is
+  returned also when fillVals < nrVals
+
+cosmetic change in swl_circTable_getMatchingTupleInRange: same asserts
+but specify exactly which index is out of range
+
+GitOrigin-RevId: 84711bf5cea86c7101b642223a12c61353f3a3af
+---
+ src/swl_circTable.c | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/src/swl_circTable.c b/src/swl_circTable.c
+index c127627..4052fa1 100644
+--- a/src/swl_circTable.c
++++ b/src/swl_circTable.c
+@@ -206,8 +206,11 @@ static size_t s_indexToTableIndex(swl_circTable_t* table, ssize_t index) {
+     size_t nrVals = table->table.nrTuples;
+     size_t fillVals = table->table.curNrTuples;
+     size_t baseIndex = SWL_ARRAY_INDEX(index, fillVals);
+-    if(fillVals < nrVals) { // only false when fillVals == nrVals
+-        return SWL_MIN(baseIndex, fillVals);
++
++    if(baseIndex >= fillVals) {
++        return fillVals;
++    } else if(fillVals < nrVals) {
++        return baseIndex;
+     } else {
+         size_t targetIndex = baseIndex + table->nextFill;
+         if(targetIndex >= nrVals) {
+@@ -310,7 +313,8 @@ swl_tuple_t* swl_circTable_getMatchingTupleInRange(swl_circTable_t* table, size_
+     size_t arraySize = table->table.curNrTuples;
+ 
+     ASSERT_TRUE((stepSize != 0), NULL, ME, "stepSize should not be 0 (curr %zd)", stepSize);
+-    ASSERT_TRUE((indexA < arraySize) && (indexB < arraySize), NULL, ME, "startElem %zd out of range", startElem);
++    ASSERT_TRUE((indexA < arraySize), NULL, ME, "startElem %zd out of range", startElem);
++    ASSERT_TRUE((indexB < arraySize), NULL, ME, "endElem %zd out of range", endElem);
+ 
+ 
+     return swl_table_getMatchingTupleInRange(&table->table, srcIndex, srcValue, (ssize_t) indexA, (ssize_t) indexB, stepSize);
+-- 
+GitLab
+
