@@ -17,12 +17,11 @@
 #
 # The following parameters will definitely need modifying
 #
-Device.LocalAgent.Controller.1.EndpointID "proto::controller-id"
-Device.STOMP.Connection.1.Host "controller.cdroutertest.com"
-Device.STOMP.Connection.1.Username "qacafe"
-Device.STOMP.Connection.1.Password "qacafe123"
+Device.LocalAgent.Controller.1.EndpointID "dev_endpoint"
+Device.STOMP.Connection.1.Host "eksstomper.eco-platform-manage.ecodevaustin.net"
+Device.STOMP.Connection.1.Username "admin"
+Device.STOMP.Connection.1.Password "admin"
 
-Device.LocalAgent.EndpointID "proto::agent-id"
 
 #
 # The following parameters may be modified
@@ -48,7 +47,7 @@ Device.LocalAgent.Controller.1.MTP.1.STOMP.Destination "/controller-path"
 Device.STOMP.Connection.1.Alias "cpe-1"
 Device.STOMP.Connection.1.Enable "true"
 Device.STOMP.Connection.1.Port "61613"
-Device.STOMP.Connection.1.EnableEncryption "false"
+Device.STOMP.Connection.1.EnableEncryption "true"
 Device.STOMP.Connection.1.VirtualHost "/"
 Device.STOMP.Connection.1.EnableHeartbeats "true"
 Device.STOMP.Connection.1.OutgoingHeartbeat "30000"

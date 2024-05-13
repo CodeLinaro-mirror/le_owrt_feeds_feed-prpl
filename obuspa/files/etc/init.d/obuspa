@@ -9,7 +9,8 @@ CONFIGURATION=obuspa
 
 RESET_FILE="/etc/config/obuspa_param_reset.txt"
 SQL_DB_FILE="/etc/obuspa.db"
-CERT="/etc/ssl/cert.pem"
+#CERT="/etc/ssl/cert.pem"
+CERT="/etc/config/eco_agent_new_root_cert.txt"
 
 register_service()
 {
@@ -46,7 +47,7 @@ start_service() {
 }
 
 stop_service() {
-	${PROG} -c stop >/dev/null 2>&1
+	${PROG} -c stop
 }
 
 reload_service() {
