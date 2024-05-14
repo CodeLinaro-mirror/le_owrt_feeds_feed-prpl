@@ -17,7 +17,7 @@ config SAH_SERVICES_CTHULHU_DATASIZE
 
 config SAH_SERVICES_CTHULHU_LCM_STORAGE_LOCATION
     string "Default LCM storage location"
-    default "/usr/share"
+    default "/lcm_data"
 
 config SAH_SERVICES_CTHULHU_INIT_START
     int "Cthulhu plugin start up order"
