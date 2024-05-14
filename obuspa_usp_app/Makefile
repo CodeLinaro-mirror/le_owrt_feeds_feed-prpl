@@ -18,6 +18,7 @@ define Package/$(PKG_NAME)
   SUBMENU:=Utilities
   TITLE:=$(SHORT_DESCRIPTION)
   MENU:=1
+  DEPENDS+=+libopenssl
 endef
 
 define Package/$(PKG_NAME)/description
