@@ -1,10 +1,10 @@
 include $(TOPDIR)/rules.mk
 
-PKG_NAME:=obuspa_usp_app
+PKG_NAME:=obuspa-usp-app
 PKG_VERSION:=v1.0.0
 SHORT_DESCRIPTION:=A simple obuspa USP plugin
 
-PKG_BUILD_DIR:=$(BUILD_DIR)/obuspa_usp_app
+PKG_BUILD_DIR:=$(BUILD_DIR)/obuspa-usp-app
 PKG_MAINTAINER:=steven.corby@vantiva.com
 PKG_LICENSE:=MIT
 PKG_LICENSE_FILES:=LICENSE
