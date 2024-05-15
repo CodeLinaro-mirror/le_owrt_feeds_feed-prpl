@@ -45,7 +45,7 @@ grep -lr --include="Makefile" PKG_NAME feeds/ci | while read -r makefile; do
     name_len=${#name}
     title_len=$((71-name_len))
     echo " *** ERROR: $makefile: PKG_NAME + TITLE > 71 characters, making TITLE invisible, shorten it."
-    echo "            Proposed TITLE: ${title:0:$title_len}"
+    echo "            Proposed TITLE: ${title:0:$((title_len-1))}"
     ret=$((ret+1))
   fi
 done
