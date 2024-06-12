@@ -1,0 +1,65 @@
+From 7cedb4dbe2c9d1cd15a13e6c08bc4df8d0f5d6d1 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Petr=20=C5=A0tetiar?= <petr.stetiar@prplfoundation.org>
+Date: Sun, 14 Apr 2024 11:32:51 +0000
+Subject: [PATCH 2/2] ssh_server_read_subproc: fix possible out-of-bounds
+ access
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+The return value of getline() indicates the number of characters read,
+including the delimiter but excluding the terminating null byte. A
+return value of 0 typically occurs when getline() reads an empty line.
+
+An empty line occurs when the first character in the line is the newline
+character ('\n'), indicating that no other characters were read before
+the end of the line.
+
+If the value of read is 0 in the expression line[read - 1], it will
+result in attempting to access line[-1], which is an out-of-bounds
+memory access. This situation occurs because you are trying to access an
+array index that is one less than zero, which is not valid.
+
+Attempting to access an invalid array index like this can lead to
+undefined behavior. In practical terms, undefined behavior in C can lead
+to various unwanted outcomes, such as:
+
+ * Crashes: The program may crash if it tries to access memory that the
+   operating system has not permitted it to access.
+
+ * Corruption: It might corrupt the data of the program or even cause
+   corruption in the execution flow.
+
+ * Unexpected Results: The program could continue running but produce
+   incorrect results or behave unpredictably.
+
+In the context of handling strings and file input in C, particularly
+when using functions like getline(), it is crucial to always ensure that
+your accesses to character arrays (or any arrays, for that matter) are
+within valid bounds. You should check that read > 0 before attempting to
+use read - 1 as an index.
+
+Fixes: c4966e9a9884 ("Issue: HOP-5847 [PRPL][CI] ssh-server: random: SSH.Server.{i}.Session datamodel is missing")
+Signed-off-by: Petr Štetiar <petr.stetiar@prplfoundation.org>
+GitOrigin-RevId: b7489fb16f70eeb1f265e32687d42b98eef006a1
+(cherry picked from commit 58d5a7aed226b309c869258494773da6ae5c914d)
+---
+ src/dm_ssh_server_event.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/dm_ssh_server_event.c b/src/dm_ssh_server_event.c
+index 15ef50c..711ca77 100644
+--- a/src/dm_ssh_server_event.c
++++ b/src/dm_ssh_server_event.c
+@@ -575,7 +575,7 @@ void PRIVATE ssh_server_read_subproc(int fd, void* priv) {
+ 
+         amxc_string_append(&ssh_server->log, line, read);
+ 
+-        if(line[read - 1] == '\n') {
++        if((read > 0) && (line[read - 1] == '\n')) {
+             if(!ssh_server_dropbear_parse_session_start(amxc_string_get(&ssh_server->log, 0), ssh_server) &&
+                !ssh_server_dropbear_parse_session_end(amxc_string_get(&ssh_server->log, 0), ssh_server)) {
+                 SAH_TRACEZ_INFO(ME, "Dropbear output did not match with regex");
+-- 
+2.30.2
+

@@ -1,0 +1,75 @@
+From 358f7dae96ce1e2d6fa4baa1eed367e3da8a5821 Mon Sep 17 00:00:00 2001
+From: sahbot <support.opensource@softathome.com>
+Date: Fri, 12 Apr 2024 19:20:39 +0200
+Subject: [PATCH 1/2] Issue: HOP-5847 [PRPL][CI] ssh-server: random:
+ SSH.Server.{i}.Session datamodel is missing
+
+GitOrigin-RevId: 34771fc9799664d8a80adae146505d4069805b48
+(cherry-picked from c4966e9a98845e5f32bc6d4ec2f5b4b3e37925ae)
+---
+ include_priv/ssh_server.h  |  1 +
+ src/dm_ssh_server_action.c |  1 +
+ src/dm_ssh_server_event.c  | 14 +++++++++++---
+ 3 files changed, 13 insertions(+), 3 deletions(-)
+
+diff --git a/include_priv/ssh_server.h b/include_priv/ssh_server.h
+index 78c037a..64fa0d9 100644
+--- a/include_priv/ssh_server.h
++++ b/include_priv/ssh_server.h
+@@ -92,6 +92,7 @@ typedef struct ssh_server_instance_ {
+     amxc_string_t intf_str;
+     uint32_t pid;
+     char* ssh_group;
++    amxc_string_t log;
+ } ssh_server_instance_t;
+ 
+ #ifdef __cplusplus
+diff --git a/src/dm_ssh_server_action.c b/src/dm_ssh_server_action.c
+index b0b0339..68209e4 100644
+--- a/src/dm_ssh_server_action.c
++++ b/src/dm_ssh_server_action.c
+@@ -80,6 +80,7 @@ int ssh_server_cleanup(UNUSED amxd_object_t* templ,
+             free(ssh_server->ssh_group);
+             ssh_server->ssh_group = NULL;
+         }
++        amxc_string_clean(&ssh_server->log);
+         free(ssh_server);
+         instance->priv = NULL;
+     }
+diff --git a/src/dm_ssh_server_event.c b/src/dm_ssh_server_event.c
+index e0bb117..15ef50c 100644
+--- a/src/dm_ssh_server_event.c
++++ b/src/dm_ssh_server_event.c
+@@ -573,11 +573,18 @@ void PRIVATE ssh_server_read_subproc(int fd, void* priv) {
+     while((read = getline(&line, &len, fp)) != -1) {
+         SAH_TRACEZ_INFO(ME, "Dropbear stderr with length %zu:%s", read, line);
+ 
+-        if(!ssh_server_dropbear_parse_session_start(line, ssh_server) &&
+-           !ssh_server_dropbear_parse_session_end(line, ssh_server)) {
+-            SAH_TRACEZ_INFO(ME, "Dropbear output did not match with regex");
++        amxc_string_append(&ssh_server->log, line, read);
++
++        if(line[read - 1] == '\n') {
++            if(!ssh_server_dropbear_parse_session_start(amxc_string_get(&ssh_server->log, 0), ssh_server) &&
++               !ssh_server_dropbear_parse_session_end(amxc_string_get(&ssh_server->log, 0), ssh_server)) {
++                SAH_TRACEZ_INFO(ME, "Dropbear output did not match with regex");
++            }
++            amxc_string_reset(&ssh_server->log);
++            break;
+         }
+     }
++
+     fclose(fp);
+     free(line);
+ exit:
+@@ -592,6 +599,7 @@ static int ssh_server_create(ssh_server_instance_t** ssh_server,
+     *ssh_server = calloc(1, sizeof(ssh_server_instance_t));
+     when_null(*ssh_server, exit);
+     amxc_string_init(&(*ssh_server)->intf_str, 0);
++    amxc_string_init(&(*ssh_server)->log, 0);
+     (*ssh_server)->object = instance;
+     instance->priv = *ssh_server;
+ 
+-- 
+2.30.2
+
