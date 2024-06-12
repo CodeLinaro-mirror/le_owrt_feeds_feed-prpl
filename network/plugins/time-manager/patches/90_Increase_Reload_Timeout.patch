@@ -1,0 +1,13 @@
+diff --git a/mod-time-chrony-uci/src/uci.c b/mod-time-chrony-uci/src/uci.c
+index a4afa23..fe8bfa5 100644
+--- a/mod-time-chrony-uci/src/uci.c
++++ b/mod-time-chrony-uci/src/uci.c
+@@ -68,7 +68,7 @@
+ #include "stdlib.h"
+ 
+ #define ME "uci"
+-#define CFG_RELOAD_TIMEOUT (400)
++#define CFG_RELOAD_TIMEOUT (2000)
+ #include <amxp/amxp.h>
+ #include <amxd/amxd_types.h>
+ #include <amxb/amxb.h>
