@@ -1,0 +1,59 @@
+Index: timingila-v2.0.2/scripts/timingila-core.sh
+===================================================================
+--- timingila-v2.0.2.orig/scripts/timingila-core.sh
++++ timingila-v2.0.2/scripts/timingila-core.sh
+@@ -1,38 +1,31 @@
+ #!/bin/sh
+-[ -f /etc/environment ] && source /etc/environment
+-ulimit -c ${ULIMIT_CONFIGURATION:-0}
+-name="timingila"
+-dm_name="Timingila"
+ 
+-kill_pid()
+-{
+-    PIDFILE=${1}
+-    if [ -f "${PIDFILE}" ]; then
+-        kill `cat ${PIDFILE}`
+-    else
+-        echo "Can't find ${PIDFILE}. Killing all ${name} processes"
+-        killall ${name}
+-    fi
+-}
++. /usr/lib/amx/scripts/amx_init_functions.sh
++
++name="timingila"
++datamodel_root="Timingila"
+ 
+ case $1 in
+-    start|boot)
+-        $name -D
++    boot)
++        process_boot ${name} -D
+         ;;
+-    stop|shutdown)
+-        kill_pid /var/run/${name}.pid
++    start)
++        process_start ${name} -D
+         ;;
+-    debuginfo)
+-        ubus-cli "Timingila.?"
++    stop)
++        process_stop ${name}
++        ;;
++    shutdown)
++        process_shutdown ${name}
+         ;;
+     restart)
+         $0 stop
+         $0 start
+         ;;
+-    log)
+-        echo "TODO log $name"
++    debuginfo)
++        process_debug_info ${datamodel_root}
+         ;;
+     *)
+-        echo "Usage : $0 [start|boot|stop|shutdown|debuginfo|log]"
++        echo "Usage : $0 [start|boot|stop|shutdown|debuginfo|restart]"
+         ;;
+ esac
