@@ -1,0 +1,46 @@
+Index: acl-manager-v0.6.5/scripts/acl-manager.sh
+===================================================================
+--- acl-manager-v0.6.5.orig/scripts/acl-manager.sh
++++ acl-manager-v0.6.5/scripts/acl-manager.sh
+@@ -1,25 +1,31 @@
+ #!/bin/sh
+ 
++. /usr/lib/amx/scripts/amx_init_functions.sh
++
++name="acl-manager"
++datamodel_root="ACLManager"
++
+ case $1 in
+-    start|boot)
+-        acl-manager -D
++    boot)
++        process_boot ${name} -D
++        ;;
++    start)
++        process_start ${name} -D
+         ;;
+     stop)
+-        if [ -f /var/run/acl-manager.pid ]; then
+-            kill `cat /var/run/acl-manager.pid`
+-        fi
++        process_stop ${name}
+         ;;
+-    debuginfo)
+-        ubus-cli "ACLManager.?"
++    shutdown)
++        process_shutdown ${name}
+         ;;
+     restart)
+         $0 stop
+         $0 start
+         ;;
+-    log)
+-        echo "TODO log acl-manager"
++    debuginfo)
++        process_debug_info ${datamodel_root}
+         ;;
+     *)
+-        echo "Usage : $0 [start|boot|stop|debuginfo|log]"
++        echo "Usage : $0 [start|boot|stop|shutdown|debuginfo|restart]"
+         ;;
+ esac
