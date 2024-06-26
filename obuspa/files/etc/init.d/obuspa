@@ -25,7 +25,7 @@ register_service()
 						USP_BOARD_OUI="${boardoui}"
 
 	# -p Enables trace logging of the USP protocol messages. Enable setting -p option to utilize prototracing
-	procd_append_param command -p
+	# procd_append_param command -p
 
 	# -v Sets the debug verbosity log level: 0=Off, 1=Error(default), 2=Warning, 3=Info
 	procd_append_param command -v 3
