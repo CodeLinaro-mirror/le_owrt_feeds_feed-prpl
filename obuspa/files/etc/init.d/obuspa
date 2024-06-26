@@ -28,7 +28,7 @@ register_service()
 	# procd_append_param command -p
 
 	# -v Sets the debug verbosity log level: 0=Off, 1=Error(default), 2=Warning, 3=Info
-	procd_append_param command -v 3
+	procd_append_param command -v 2
 	if [ -f "${CERT}" ]; then
 		procd_append_param command -t ${CERT}
 	fi
