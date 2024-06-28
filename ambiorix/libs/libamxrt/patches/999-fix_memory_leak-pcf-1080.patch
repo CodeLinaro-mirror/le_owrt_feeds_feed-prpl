@@ -1,0 +1,20 @@
+Index: libamxrt-v0.3.6/src/amxrt_el_libevent.c
+===================================================================
+--- libamxrt-v0.3.6.orig/src/amxrt_el_libevent.c
++++ libamxrt-v0.3.6/src/amxrt_el_libevent.c
+@@ -114,6 +114,7 @@ static void amxrt_el_connection_read_cb(
+                                         void* arg) {
+     amxp_connection_t* con = (amxp_connection_t*) arg;
+     con->reader(fd, con->priv);
++    amxp_timers_check();
+ }
+ 
+ static void amxrt_el_connection_can_write_cb(UNUSED evutil_socket_t fd,
+@@ -135,6 +136,7 @@ static void amxrt_el_amxp_signal_read_cb
+                                          UNUSED short flags,
+                                          UNUSED void* arg) {
+     amxp_signal_read();
++    amxp_timers_check();
+ }
+ 
+ static void amxrt_el_amxp_syssignal_read_cb(UNUSED evutil_socket_t fd,
