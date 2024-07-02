@@ -1,14 +1,20 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=prplmesh
-PKG_VERSION:=4.2.4
+PKG_VERSION:=4.2.5
 PKG_RELEASE:=1
 PKG_REV:=$(PKG_VERSION)
 
-PKG_SOURCE:=prplMesh-$(PKG_REV).tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/prplmesh/prplMesh/-/archive/$(PKG_REV)
-PKG_HASH:=52fb50f51dc533503b2bd65cd9c9d2a49feb06485f27c1eec401d2f528238453
-PKG_BUILD_DIR:=$(BUILD_DIR)/prplMesh-$(PKG_REV)
+#PKG_SOURCE:=prplMesh-$(PKG_REV).tar.gz
+#PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/prplmesh/prplMesh/-/archive/$(PKG_REV)
+#PKG_HASH:=52fb50f51dc533503b2bd65cd9c9d2a49feb06485f27c1eec401d2f528238453
+#PKG_BUILD_DIR:=$(BUILD_DIR)/prplMesh-$(PKG_REV)
+
+PKG_SOURCE_PROTO:=git
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/prplmesh/prplmesh.git
+PKG_SOURCE_VERSION:=58e51d248e2d1a6b5d3be87c74626b38b4ae8b4f
+PKG_MIRROR_HASH:=2869e16c597a84262ea0f8f07cf5992d88d80ca61394b7af8f0c1a97136088d4
+PKG_BUILD_DIR:=$(BUILD_DIR)/prplmesh-$(PKG_REV)
 
 PKG_BUILD_PARALLEL:=1
 PKG_CONFIG_DEPENDS:= \
