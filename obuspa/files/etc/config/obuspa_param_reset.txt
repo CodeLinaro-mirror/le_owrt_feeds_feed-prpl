@@ -22,7 +22,8 @@ Device.STOMP.Connection.1.Host "controller.cdroutertest.com"
 Device.STOMP.Connection.1.Username "qacafe"
 Device.STOMP.Connection.1.Password "qacafe123"
 
-Device.LocalAgent.EndpointID "proto::agent-id"
+# Following parameter setting for EndpointID is commented to enable MAC address based EndpointID for OBUSPA
+# Device.LocalAgent.EndpointID "proto::agent-id"
 
 #
 # The following parameters may be modified
