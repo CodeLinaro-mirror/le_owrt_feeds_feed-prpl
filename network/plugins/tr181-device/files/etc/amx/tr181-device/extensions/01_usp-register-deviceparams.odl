@@ -6,6 +6,7 @@
         "Device.FactoryReset()",
         "Device.Boot!",
         "Device.ScheduleTimer()",
-        "Device.InterfaceStack."
+        "Device.InterfaceStack.",
+        "Device.SelfTestDiagnostics()"
     ];
 }
