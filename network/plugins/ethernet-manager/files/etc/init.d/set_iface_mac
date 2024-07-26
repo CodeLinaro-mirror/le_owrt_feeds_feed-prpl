@@ -12,8 +12,8 @@ set_if_mac() {
 }
 
 boot() {
-    if [ $board != "mxl,lgm" ]; then
-        exit 0
+    if [ "$board" != "mxl,lgm" ] && [ "$board" != "mxl,osp-tb341" ] && [ "$board" != "mxl,osp-tb341-v2" ]; then
+	exit 0
     fi
 
     base_mac=$(awk 'BEGIN{RS=" ";FS="="} $1 == "ethaddr" {print $2}' /proc/cmdline)
