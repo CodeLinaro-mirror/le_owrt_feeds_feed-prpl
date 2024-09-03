@@ -60,6 +60,8 @@ define Package/prplmesh
 		+TARGET_intel_x86:libsafec3 \
 		+TARGET_intel_x86:bridge
 	DEPENDS+= \
+		+TARGET_ipq807x:hostapd-openssl \
+		+TARGET_ipq807x:wpa-supplicant-openssl \
 		+TARGET_ipq95xx:hostapd-qca-openssl \
 		+TARGET_ipq95xx:wpa-supplicant-qca-openssl
 	DEPENDS+= \
