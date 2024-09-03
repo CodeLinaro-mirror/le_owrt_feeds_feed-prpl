@@ -59,10 +59,6 @@ define Package/prplmesh
 		+(TARGET_intel_x86&&PACKAGE_mod-whm-debug):iwlwav-hostap-ng-uci-debug \
 		+TARGET_intel_x86:libsafec3 \
 		+TARGET_intel_x86:bridge
-#	non-intel_x86 neither non-intel_mips neither broadcom dependencies:
-	DEPENDS+= \
-		+!(TARGET_intel_x86||TARGET_intel_mips||TARGET_brcmbca||TARGET_ipq95xx):hostapd-openssl \
-		+!(TARGET_intel_x86||TARGET_intel_mips||TARGET_brcmbca||TARGET_ipq95xx):wpa-supplicant-openssl
 	DEPENDS+= \
 		+TARGET_ipq95xx:hostapd-qca-openssl \
 		+TARGET_ipq95xx:wpa-supplicant-qca-openssl
