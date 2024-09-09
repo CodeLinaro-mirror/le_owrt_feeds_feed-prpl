@@ -12,7 +12,7 @@ set_if_mac() {
 }
 
 boot() {
-    if [ $board != "mxl,lgm" ]; then
+    if [ $board != "mxl,lgm" ] && [ "$board" != "mxl,osp-tb341" ] && [ "$board" != "mxl,osp-tb341-v2" ]; then
         exit 0
     fi
 
