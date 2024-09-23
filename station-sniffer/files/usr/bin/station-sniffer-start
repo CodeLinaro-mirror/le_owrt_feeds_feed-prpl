@@ -1,43 +1,52 @@
-#!/bin/sh
+#!/bin/ash
 
-. /lib/functions/system.sh
-. /lib/functions.sh
+# Options: "2.4", "5", "6"
+band="5"
 
-# find_phy:
-. /lib/netifd/wireless/mac80211.sh
+# Function to set up the monitor interface
+setup_mon_if() {
 
-# station-sniffer currently only supports one interface, use the 5Ghz
-# one:
-find_5ghz()
-{
-    if [ "$(uci get "wireless.${1}.hwmode")" = "11a" ] ; then
-        radio="${1}"
+    output=$(ba-cli -a 'WiFi.Radio.[OperatingFrequencyBand=="'"$band"'GHz"].Name?' | sed -n '2p')
 
-        # find_phy needs the macaddr:
-        macaddr="$(uci get "wireless.${1}.macaddr")"
-        find_phy || {
-            echo "Unable to find phy for radio ${1}"
-            return 1
-        }
-        ifname="mon_${radio}"
-        return 0
+    radio_number=$(echo "$output" | sed 's/^WiFi\.Radio\.\([0-9]\+\)\..*/\1/')
+    dev=$(echo "$output" | awk -F'"' '{print $2}')
+
+
+    # Check if the radio number is valid
+    if [ -z "$radio_number" ]; then
+        logger -t station-sniffer "No ${band}GHz radio found"
+        return 1
+    fi
+
+    # If the device name is not found, exit
+    if [ -z "$dev" ]; then
+        logger -t station-sniffer "No device found for WiFi.Radio.${radio_number}"
+        return 1
+    fi
+
+    # Subtract 1 from the radio number to bring to phy layer (instead of ambiorix)
+    radio_minus_one=$((radio_number - 1))
+
+    # Set the monitor interface name (you can modify the name if needed)
+    ifname="mon${radio_minus_one}"
+
+    iw dev "$dev" interface add "$ifname" type monitor 2>/dev/null
+    ip link set "$ifname" up
+
+    logger -t station-sniffer "Monitor interface $ifname created and set up"
+    return 0
+}
+
+start() {
+    setup_mon_if
+    if [ $? -eq 0 ]; then
+        packet_wait_time=500
+        logger -t station-sniffer "Starting on radio WiFi.Radio.${radio_number}"
+        /usr/bin/station-sniffer "$ifname" "$packet_wait_time"
+    else
+        logger -t station-sniffer "Failed to set up monitor interface, aborting."
+        exit 1
     fi
 }
 
-setup_mon_if()
-{
-    iw phy "$phy" interface add "$ifname" type monitor 2>/dev/null
-    ip link set "$ifname" up
-}
-
-start()
-{
-    setup_mon_if
-    packet_wait_time=500
-    logger Starting station-sniffer for radio "$radio" phy "$phy"
-    /usr/bin/station-sniffer "$ifname" "$packet_wait_time"
-}
-
-config_load wireless
-config_foreach find_5ghz wifi-device
 start
