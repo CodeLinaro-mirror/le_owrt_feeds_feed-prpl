@@ -49,6 +49,13 @@
                         "SSID": "prplOS-guest"
                 },
                 {
+                        "Alias": "AUX_RADIO0",
+                        "Name": "wlan0-3",
+                        "Type": "wireless",
+                        "OperatingFrequency": "2.4GHz",
+                        "SSID": "prplOS-aux"
+                },
+                {
                         "Alias": "DEFAULT_RADIO2",
                         "Name": "wlan1",
                         "Type": "wireless",
@@ -69,6 +76,13 @@
                         "Type": "wireless",
                         "OperatingFrequency": "5GHz",
                         "SSID": "prplOS-guest"
+                },
+                {
+                        "Alias": "AUX_RADIO2",
+                        "Name": "wlan1-3",
+                        "Type": "wireless",
+                        "OperatingFrequency": "5GHz",
+                        "SSID": "prplOS-aux"
                 },
                 {
                         "Alias": "DEFAULT_RADIO3",
@@ -136,12 +150,7 @@
                                 {
                                         "Alias": "ep6g0",
                                         "Name": "wlan2-2"
-                                }
-                        ]
-                },
-                "Guest": {
-                        "Name": "br-guest",
-                        "Ports": [
+                                },
                                 {
                                         "Alias": "guest_radio0",
                                         "Name": "wlan0-1"
@@ -153,7 +162,21 @@
                                 {
                                         "Alias": "guest_radio3",
                                         "Name": "wlan2-1"
+                                },
+                                {
+                                        "Alias": "aux_radio0",
+                                        "Name": "wlan0-3"
+                                },
+                                {
+                                        "Alias": "aux_radio2",
+                                        "Name": "wlan1-3"
                                 }
+                        ]
+                },
+                "Guest": {
+                        "Name": "br-guest",
+                        "Ports": [
+
                         ]
                 },
                 "Lcm": {
