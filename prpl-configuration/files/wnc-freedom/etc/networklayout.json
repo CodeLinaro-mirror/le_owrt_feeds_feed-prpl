@@ -27,70 +27,70 @@
                         "Type": "ethernet"
                 },
                 {
-                        "Alias": "DEFAULT_RADIO0",
+                        "Alias": "DEFAULT_RADIO0_BAND0",
                         "Name": "wlan0",
                         "Type": "wireless",
                         "OperatingFrequency": "2.4GHz",
                         "SSID": "prplOS"
                 },
                 {
-                        "Alias": "ep2g0",
-                        "Name": "wlan0-2",
-                        "Type": "wireless",
-                        "isEndpoint": "true",
-                        "OperatingFrequency": "2.4GHz",
-                        "BridgeInterface": "br-lan"
-                },
-                {
-                        "Alias": "GUEST_RADIO0",
+                        "Alias": "GUEST_RADIO0_BAND0",
                         "Name": "wlan0-1",
                         "Type": "wireless",
                         "OperatingFrequency": "2.4GHz",
                         "SSID": "prplOS-guest"
                 },
                 {
-                        "Alias": "DEFAULT_RADIO2",
+                        "Alias": "DEFAULT_RADIO0_BAND1",
                         "Name": "wlan1",
                         "Type": "wireless",
                         "OperatingFrequency": "5GHz",
                         "SSID": "prplOS"
                 },
                 {
-                        "Alias": "ep5g0",
-                        "Name": "wlan1-2",
-                        "Type": "wireless",
-                        "isEndpoint": "true",
-                        "OperatingFrequency": "5GHz",
-                        "BridgeInterface": "br-lan"
-                },
-                {
-                        "Alias": "GUEST_RADIO2",
+                        "Alias": "GUEST_RADIO0_BAND1",
                         "Name": "wlan1-1",
                         "Type": "wireless",
                         "OperatingFrequency": "5GHz",
                         "SSID": "prplOS-guest"
                 },
                 {
-                        "Alias": "DEFAULT_RADIO3",
+                        "Alias": "DEFAULT_RADIO0_BAND2",
                         "Name": "wlan2",
                         "Type": "wireless",
                         "OperatingFrequency": "6GHz",
                         "SSID": "prplOS"
                 },
                 {
-                        "Alias": "ep6g0",
-                        "Name": "wlan2-2",
-                        "Type": "wireless",
-                        "isEndpoint": "true",
-                        "OperatingFrequency": "6GHz",
-                        "BridgeInterface": "br-lan"
-                },
-                {
-                        "Alias": "GUEST_RADIO3",
+                        "Alias": "GUEST_RADIO0_BAND2",
                         "Name": "wlan2-1",
                         "Type": "wireless",
                         "OperatingFrequency": "6GHz",
                         "SSID": "prplOS-guest"
+                },
+                {
+                        "Alias": "ep2g0",
+                        "Name": "wlan0-0",
+                        "Type": "wireless",
+                        "isEndpoint": "true",
+                        "OperatingFrequency": "2.4GHz",
+                        "BridgeInterface": "br-lan"
+                },
+                {
+                        "Alias": "ep5g0",
+                        "Name": "wlan1-0",
+                        "Type": "wireless",
+                        "isEndpoint": "true",
+                        "OperatingFrequency": "5GHz",
+                        "BridgeInterface": "br-lan"
+                },
+                {
+                        "Alias": "ep6g0",
+                        "Name": "wlan2-0",
+                        "Type": "wireless",
+                        "isEndpoint": "true",
+                        "OperatingFrequency": "6GHz",
+                        "BridgeInterface": "br-lan"
                 }
         ],
         "Bridges": {
@@ -114,28 +114,28 @@
                                         "Name": "lan4"
                                 },
                                 {
-                                        "Alias": "default_radio0",
+                                        "Alias": "default_radio0_band0",
                                         "Name": "wlan0"
                                 },
                                 {
-                                        "Alias": "ep2g0",
-                                        "Name": "wlan0-2"
-                                },
-                                {
-                                        "Alias": "default_radio2",
+                                        "Alias": "default_radio0_band1",
                                         "Name": "wlan1"
                                 },
                                 {
-                                        "Alias": "ep5g0",
-                                        "Name": "wlan1-2"
-                                },
-                                {
-                                        "Alias": "default_radio3",
+                                        "Alias": "default_radio0_band2",
                                         "Name": "wlan2"
                                 },
                                 {
+                                        "Alias": "ep2g0",
+                                        "Name": "wlan0-0"
+                                },
+                                {
+                                        "Alias": "ep5g0",
+                                        "Name": "wlan1-0"
+                                },
+                                {
                                         "Alias": "ep6g0",
-                                        "Name": "wlan2-2"
+                                        "Name": "wlan2-0"
                                 }
                         ]
                 },
@@ -143,15 +143,15 @@
                         "Name": "br-guest",
                         "Ports": [
                                 {
-                                        "Alias": "guest_radio0",
+                                        "Alias": "guest_radio0_band0",
                                         "Name": "wlan0-1"
                                 },
                                 {
-                                        "Alias": "guest_radio2",
+                                        "Alias": "guest_radio0_band1",
                                         "Name": "wlan1-1"
                                 },
                                 {
-                                        "Alias": "guest_radio3",
+                                        "Alias": "guest_radio0_band2",
                                         "Name": "wlan2-1"
                                 }
                         ]
@@ -165,15 +165,15 @@
         },
         "Radios": [
                 {
-                        "Alias": "radio0",
+                        "Alias": "radio0_band0",
                         "OperatingFrequency": "2.4GHz"
                 },
                 {
-                        "Alias": "radio2",
+                        "Alias": "radio0_band1",
                         "OperatingFrequency": "5GHz"
                 },
                 {
-                        "Alias": "radio3",
+                        "Alias": "radio0_band2",
                         "OperatingFrequency": "6GHz"
                 }
         ]
