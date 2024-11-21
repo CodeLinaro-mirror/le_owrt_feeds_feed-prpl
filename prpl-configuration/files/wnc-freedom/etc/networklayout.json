@@ -78,14 +78,6 @@
                         "SSID": "prplOS"
                 },
                 {
-                        "Alias": "ep6g0",
-                        "Name": "wlan2-2",
-                        "Type": "wireless",
-                        "isEndpoint": "true",
-                        "OperatingFrequency": "6GHz",
-                        "BridgeInterface": "br-lan"
-                },
-                {
                         "Alias": "GUEST_RADIO3",
                         "Name": "wlan2-1",
                         "Type": "wireless",
@@ -132,10 +124,6 @@
                                 {
                                         "Alias": "default_radio3",
                                         "Name": "wlan2"
-                                },
-                                {
-                                        "Alias": "ep6g0",
-                                        "Name": "wlan2-2"
                                 }
                         ]
                 },
