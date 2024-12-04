@@ -111,6 +111,14 @@
                         "isEndpoint": "true",
                         "OperatingFrequency": "5GHz",
                         "BridgeInterface": "br-lan"
+                },
+                {
+                        "Alias": "ep6g0",
+                        "Name": "wlan2-0",
+                        "Type": "wireless",
+                        "isEndpoint": "true",
+                        "OperatingFrequency": "6GHz",
+                        "BridgeInterface": "br-lan"
                 }
         ],
         "Bridges": {
@@ -168,6 +176,10 @@
                                 {
                                         "Alias": "ep5g0",
                                         "Name": "wlan1-0"
+                                },
+                                {
+                                        "Alias": "ep6g0",
+                                        "Name": "wlan2-0"
                                 }
                         ]
                 },
