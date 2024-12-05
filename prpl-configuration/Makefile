@@ -21,11 +21,11 @@ define Build/Compile
 endef
 
 define Package/prpl-configuration/install
-	$(CP) ./files/common/* $(1)/
+	$(CP) ./files/common/* $(1)/ 2>/dev/null || echo "Nothing to copy from files/common/"
 endef
 
 define Package/prpl-configuration-qca-ipq95xx/install
-	$(CP) ./files/wnc-freedom/* $(1)/
+	$(CP) ./files/wnc-freedom/* $(1)/ 2>/dev/null || echo "Nothing to copy from files/wnc-freedom/"
 endef
 
 $(eval $(call BuildPackage,prpl-configuration))
