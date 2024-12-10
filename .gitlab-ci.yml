@@ -5,11 +5,13 @@ variables:
 include:
   - local: .gitlab/check.yml
   - remote: https://gitlab.com/prpl-foundation/prplOS/prplos/-/raw/prplos/.gitlab/sdk.yml
+  - remote: https://gitlab.com/prpl-foundation/tooling/yml-templates/raw/main/.feed-pipeline.yml
 
 stages:
   - check
   - generate
   - build
+  - integrate
 
 .expensive_job_rules:
   rules:
