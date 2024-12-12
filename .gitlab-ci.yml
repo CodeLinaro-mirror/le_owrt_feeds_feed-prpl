@@ -53,6 +53,7 @@ generate:
       cthulhu-dhcpc
       cthulhu-lxc
       cthulhu-networking
+      data-model-mapper
       debug-information
       deviceinfo-manager
       dhcpv4-manager

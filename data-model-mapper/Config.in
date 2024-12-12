@@ -1,0 +1,16 @@
+config PACKAGE_data-model-mapper
+    tristate
+    select SAH_AMX_DATA_MODEL_MAPPER
+
+if PACKAGE_data-model-mapper
+
+menu "Select data-model-mapper build options"
+    depends on PACKAGE_data-model-mapper
+
+config SAH_AMX_DATA_MODEL_MAPPER_ORDER
+    int "Start up order data-model-mapper plugin"
+    default 54
+
+endmenu
+
+endif
