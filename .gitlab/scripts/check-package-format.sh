@@ -13,7 +13,7 @@ if test -n "$category_failed"; then
   ret=$((ret+1))
 fi
 
-submenu_failed=$(find feeds/ci -name 'Makefile' -exec grep -LE 'SUBMENU\s*:=\s*(Ambiorix|gMap|Libraries|Life Cycle Management \(LCM\)|Modules|Netmodel|prplMesh|TR-181 Managers|Upstream Backports/Forks|Utilities)$' {} \; || true)
+submenu_failed=$(find feeds/ci -name 'Makefile' -exec grep -LE 'SUBMENU\s*:=\s*(Ambiorix|gMap|Libraries|Life Cycle Management \(LCM\)|Modules|Netmodel|TR-181 Managers|Upstream Backports/Forks|Utilities)$' {} \; || true)
 if test -n "$submenu_failed"; then
   echo -e " *** ERROR: detected SUBMENU issues in the following packages:\n"
   for package in $submenu_failed; do
@@ -21,7 +21,7 @@ if test -n "$submenu_failed"; then
   done
   echo -e "\nOnly following SUBMENUs are acceptable:\n"
   echo -e "\n * Ambiorix\n * gMap \n * Libraries\n * Life Cycle Management (LCM)\n * Modules\n * Netmodel\
-           \n * prplMesh\n * TR-181 Managers\n * Upstream Backports/Forks\n * Utilities\n"
+           \n * TR-181 Managers\n * Upstream Backports/Forks\n * Utilities\n"
   ret=$((ret+1))
 fi
 
