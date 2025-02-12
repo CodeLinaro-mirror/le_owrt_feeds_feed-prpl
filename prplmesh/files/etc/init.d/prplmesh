@@ -2,6 +2,9 @@
 
 . /lib/functions/system.sh
 
+[ -f /etc/environment ] && source /etc/environment
+ulimit -c ${ULIMIT_CONFIGURATION:-0}
+
 START=99
 NAME=prplmesh
 
