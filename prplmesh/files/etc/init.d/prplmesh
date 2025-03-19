@@ -49,7 +49,7 @@ wlan_ready()
 get_hostap_iface() 
 {
         local radio="$1"
-        uci get "prplmesh.$radio.hostap_iface"
+        ubus-cli 'WiFi.Radio.[OperatingFrequencyBand == "$radio"].Name?'
 }
 
 wlan_ready_poll()
@@ -104,33 +104,26 @@ status_function() {
         config_load wireless
         config_foreach show_wireless_radio_disabled wifi-device
 
-        echo "enable: $(uci get prplmesh.config.enable)"
-        echo "management_mode: $(uci get prplmesh.config.management_mode)"
-        echo "operating_mode: $(uci get prplmesh.config.operating_mode)"
+        echo "management_mode: $(ubus-cli 'X_PRPLWARE_COM_prplMesh.Agent.Configuration.ManagementMode?')"
         wlan_ready && echo "WLAN Ready" || echo "WLAN not ready"
         /opt/prplmesh/scripts/prplmesh_utils.sh status
 }
 
 start_function() {
-        if [ $(uci -q get prplmesh.config.enable) == "1" ]; then
-                wlan_ready_poll || {
-                        logger -t "${NAME}" -p daemon.warn "Timeout waiting for WLAN ready!"
-                        exit 1
-                }
-                if [ "$(uci get prplmesh.config.operating_mode)" = "Gateway" ]; then
-                        logger -t "${NAME}" -p daemon.info "Start prplMesh controller & agent"
-                        /opt/prplmesh/scripts/prplmesh_utils.sh start
-                        if [ "$DEFAULT_CONTROLLER_ROOT_DM" != "$CONFIG_CONTROLLER_ROOT_DM" ]; then
-                            setup_proxy_binding $DEFAULT_CONTROLLER_ROOT_DM $CONFIG_CONTROLLER_ROOT_DM || \
-                            logger -t "${NAME}" -p daemon.warn "Can't create a proxy binding for $DEFAULT_CONTROLLER_ROOT_DM using $CONFIG_CONTROLLER_ROOT_DM."
-                        fi
-                else
-                        logger -t "${NAME}" -p daemon.info "Start prplMesh agent"
-                        /opt/prplmesh/scripts/prplmesh_utils.sh start -m A
+        wlan_ready_poll || {
+                logger -t "${NAME}" -p daemon.warn "Timeout waiting for WLAN ready!"
+                exit 1
+        }
+        if [ "$(ubus-cli 'X_PRPLWARE_COM_prplMesh.Agent.Configuration.ManagementMode?')" = "Controller+Agent" ]; then
+                logger -t "${NAME}" -p daemon.info "Start prplMesh controller & agent"
+                /opt/prplmesh/scripts/prplmesh_utils.sh start
+                if [ "$DEFAULT_CONTROLLER_ROOT_DM" != "$CONFIG_CONTROLLER_ROOT_DM" ]; then
+                    setup_proxy_binding $DEFAULT_CONTROLLER_ROOT_DM $CONFIG_CONTROLLER_ROOT_DM || \
+                    logger -t "${NAME}" -p daemon.warn "Can't create a proxy binding for $DEFAULT_CONTROLLER_ROOT_DM using $CONFIG_CONTROLLER_ROOT_DM."
                 fi
         else
-                logger -t "${NAME}" -p daemon.warn "prplMesh is disabled (prplmesh.config.enable=0), skipping..."
-                exit 0
+                logger -t "${NAME}" -p daemon.info "Start prplMesh agent"
+                /opt/prplmesh/scripts/prplmesh_utils.sh start -m A
         fi
 }
 
@@ -141,18 +134,6 @@ stop_function() {
         # restart wifi when stopping prplmesh
         # unless using prplmesh wireless hardware manager
         ubus call WiFi.Radio _get '{"depth":"0"}' &> /dev/null || wlan_reset
-}
-
-enable_function() {
-        logger -t "${NAME}" -p daemon.info "Enable prplMesh (reboot required)"
-        uci set prplmesh.config.enable=1
-        uci commit prplmesh
-}
-
-disable_function() {
-        logger -t "${NAME}" -p daemon.info "Disable prplMesh (reboot required)"
-        uci set prplmesh.config.enable=0
-        uci commit prplmesh
 }
 
 start() {
@@ -171,47 +152,59 @@ status() {
         status_function
 }
 
-__uci_set_repeater_mode__() {
+__set_repeater_mode__() {
         mode=${1-wired}
-        uci set prplmesh.config.management_mode='Multi-AP-Agent'
-        uci set prplmesh.config.operating_mode='WDS-Repeater'
+        ubus-cli 'X_PRPLWARE_COM_prplMesh.Agent.Configuration.ManagementMode="Agent"'
+
+        # TODO: kill controller if running?
+
         if [ "$mode" = "wireless" ]; then
-                uci set prplmesh.config.wired_backhaul=0
+                # TODO
+                # uci set prplmesh.config.wired_backhaul=0
         else
-                uci set prplmesh.config.wired_backhaul=1
+                # TODO
+                # uci set prplmesh.config.wired_backhaul=1
         fi
-        uci set prplmesh.config.master=0
-        uci set prplmesh.config.gateway=0
-        uci commit prplmesh
+        # TODO
+        # uci set prplmesh.config.master=0
+        # uci set prplmesh.config.gateway=0
+
+        # TODO restart prplMesh?
+        # uci commit prplmesh
 }
 
 repeater_mode() {
         stop
-        __uci_set_repeater_mode__ $1
+        __set_repeater_mode__ $1
         start
         echo "prplmesh repeater mode set"
 }
 
-__uci_set_gateway_mode__() {
-        uci commit network
-        uci set prplmesh.config.management_mode='Multi-AP-Controller-and-Agent'
-        uci set prplmesh.config.operating_mode='Gateway'
-        uci set prplmesh.config.wired_backhaul=0
-        uci set prplmesh.config.master=1
-        uci set prplmesh.config.gateway=1
-        uci commit prplmesh
+__set_gateway_mode__() {
+        ubus-cli 'X_PRPLWARE_COM_prplMesh.Agent.Configuration.ManagementMode="Controller+Agent"'
+
+        # TODO run controller and agent
+
+        # TODO
+        # uci set prplmesh.config.wired_backhaul=0
+        # uci set prplmesh.config.master=1
+        # uci set prplmesh.config.gateway=1
+
+        # TODO restart prplMesh?
+        # uci commit prplmesh
 }
 
 gateway_mode() {
         stop
-        __uci_set_gateway_mode__
+        __set_gateway_mode__
         start
         echo "prplmesh gateway mode set"
 }
 
-__uci_set_certification_mode__() {
-        uci set prplmesh.config.certification_mode=1
-        uci commit prplmesh
+__set_certification_mode__() {
+        ubus-cli 'X_PRPLWARE_COM_prplMesh.Agent.Configuration.CertificationMode=1'
+
+        # TODO: restart prplMesh?
 }
 
 certification_mode() {
@@ -220,12 +213,12 @@ certification_mode() {
         stop
         case "$mode" in
         controller | gateway)
-                __uci_set_gateway_mode__
-                __uci_set_certification_mode__
+                __set_gateway_mode__
+                __set_certification_mode__
                 ;;
         agent | repeater)
-                __uci_set_repeater_mode__
-                __uci_set_certification_mode__
+                __set_repeater_mode__
+                __set_certification_mode__
                 ;;
         esac
         start
